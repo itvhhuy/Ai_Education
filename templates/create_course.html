@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Tạo khóa học mới{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Thiết kế môn học mới</h1>
+        <p class="mt-2 text-sm text-gray-500">Bắt đầu thiết kế giáo trình của bạn bằng cách nhập tên môn học và dán đề cương cấu trúc (Phần & Chương) vào ô bên dưới.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Cột 1 & 2: Form Nhập liệu -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-2xl">
+            <div class="p-6 sm:p-8">
+                <form method="POST" class="space-y-6">
+                    <div>
+                        <label for="course_name" class="block text-sm font-semibold text-gray-700 mb-2">Tên môn học / Khóa học</label>
+                        <input type="text" name="course_name" id="course_name" 
+                               placeholder="Ví dụ: Tin học văn phòng nâng cao" 
+                               class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-gray-900" 
+                               required>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="syllabus_text" class="block text-sm font-semibold text-gray-700">Nội dung cấu trúc đề cương (Tùy chọn)</label>
+                            <span class="text-xs text-indigo-600 font-medium">Nhận diện Phần & Chương nếu có</span>
+                        </div>
+                        <textarea name="syllabus_text" id="syllabus_text" rows="12" 
+                                  placeholder="PHẦN I. MICROSOFT WORD&#10;Chương 1: Các thao tác cơ bản trong Word&#10;Chương 2: Định dạng văn bản và bảng biểu&#10;&#10;PHẦN II. MICROSOFT EXCEL&#10;Chương 3: Làm quen với bảng tính và kiểu dữ liệu&#10;Chương 4: Hàm tính toán và biểu đồ cơ bản" 
+                                  class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all font-mono text-sm leading-relaxed text-gray-800 bg-gray-50/50"></textarea>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" 
+                                class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-800 text-white font-bold text-base shadow-lg hover:from-indigo-700 hover:to-indigo-900 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex justify-center items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                            Tạo và Phân tích Cấu trúc
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Cột 3: Hướng dẫn định dạng -->
+        <div class="space-y-6">
+            <div class="bg-indigo-900 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-36 h-36 bg-indigo-800 rounded-full opacity-50"></div>
+                <div class="absolute -left-16 -bottom-16 w-36 h-36 bg-indigo-700 rounded-full opacity-30"></div>
+                
+                <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Quy tắc Phân cấp
+                </h3>
+                
+                <ul class="space-y-4 text-sm text-indigo-100 relative z-10">
+                    <li class="flex gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-800 flex items-center justify-center text-xs font-bold shrink-0">1</span>
+                        <span>Dùng từ khóa <strong>PHẦN [Số]</strong> hoặc <strong>Phần [Số]</strong> ở dòng riêng biệt để bắt đầu một phần lớn mới.</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-800 flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                        <span>Dùng từ khóa <strong>Chương [Số]</strong> ở đầu dòng để định nghĩa chương nằm trong phần đó.</span>
+                    </li>
+                    <li class="flex gap-2">
+                        <span class="w-5 h-5 rounded-full bg-indigo-800 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+                        <span>Không cần tải tệp tin phức tạp, chỉ cần sao chép đề cương văn bản của bạn từ Word/PDF rồi dán trực tiếp.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
+                <h4 class="text-sm font-semibold text-gray-800 mb-3">Ví dụ định dạng đúng:</h4>
+                <pre class="text-xs font-mono text-gray-500 bg-gray-50 p-4 rounded-xl border border-gray-100 leading-relaxed overflow-x-auto">
+<b>PHẦN I. HỆ THỐNG MÁY TÍNH</b>
+Chương 1: Khái niệm cơ bản
+Chương 2: Cấu trúc hệ thống
+
+<b>PHẦN II. HỆ ĐIỀU HÀNH</b>
+Chương 3: Quản lý tiến trình
+Chương 4: Quản lý bộ nhớ
+                </pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

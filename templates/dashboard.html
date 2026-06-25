@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Bảng điều khiển{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight font-outfit">Bảng điều khiển</h1>
+            <p class="text-slate-500 text-sm mt-1">Quản lý và thiết kế các chương trình giảng dạy của bạn</p>
+        </div>
+        <a href="{{ url_for('create_course') }}" class="btn-primary flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Tạo khóa học mới
+        </a>
+    </div>
+
+    <!-- Danh sách khóa học -->
+    <div class="bg-white rounded-2xl border border-slate-200/60 shadow-sm overflow-hidden">
+        <div class="px-6 py-5 bg-slate-50 border-b border-slate-200/50 flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-800">Danh sách khóa học hiện tại</h3>
+            <span class="px-2.5 py-1 bg-indigo-50 text-indigo-700 text-xs font-bold rounded-full">
+                {{ courses|length }} Khóa học
+            </span>
+        </div>
+        
+        <ul role="list" class="divide-y divide-slate-100">
+            {% for course in courses %}
+            <li class="px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/50 transition-colors">
+                <!-- Thông tin khóa học -->
+                <div class="flex flex-col">
+                    <span class="font-bold text-lg text-slate-800 hover:text-indigo-600 transition-colors">
+                        {{ course.course_name }}
+                    </span>
+                    <span class="text-xs text-slate-400 mt-1.5 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        Ngày tạo: 
+                        <strong class="text-slate-600">
+                            {% if course.created_at %}
+                                {{ course.created_at.split(' ')[0].split('-')|reverse|join('/') }}
+                            {% else %}
+                                Chưa rõ
+                            {% endif %}
+                        </strong>
+                    </span>
+                </div>
+                
+                <!-- Hành động -->
+                <div class="flex items-center gap-3">
+                    <a href="{{ url_for('course_details', course_id=course.course_id) }}" 
+                       class="inline-flex items-center justify-center py-2 px-4 border border-slate-200 shadow-sm text-sm font-semibold rounded-xl text-slate-700 bg-white hover:bg-slate-50 transition-all hover:border-slate-300 active:scale-95">
+                        Xem chi tiết
+                    </a>
+                    <a href="{{ url_for('delete_course', course_id=course.course_id) }}" 
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa khóa học này cùng toàn bộ chương và câu hỏi liên quan? Hành động này không thể hoàn tác.');"
+                       class="inline-flex items-center justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-semibold rounded-xl text-white bg-gradient-to-tr from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-rose-500 transition-all hover:shadow-md hover:shadow-rose-100 active:scale-95">
+                        Xóa
+                    </a>
+                </div>
+            </li>
+            {% else %}
+            <li class="px-6 py-12 text-center">
+                <div class="max-w-sm mx-auto flex flex-col items-center">
+                    <div class="p-3 bg-indigo-50 text-indigo-600 rounded-2xl mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-800">Chưa có khóa học nào</h4>
+                    <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">Hãy bắt đầu bằng cách tạo khóa học mới để thiết kế slide PowerPoint giảng dạy và ngân hàng câu hỏi ôn tập.</p>
+                    <a href="{{ url_for('create_course') }}" class="btn-primary text-xs">Tạo khóa học ngay</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

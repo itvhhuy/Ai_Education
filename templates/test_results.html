@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% block title %}Kết quả thi thử - {{ chapter.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8 relative">
+    
+    <!-- Điểm số & Thống kê -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 mb-8 text-center">
+        <span class="text-indigo-600 text-sm font-semibold uppercase tracking-wider">Kết quả luyện tập</span>
+        <h1 class="text-3xl font-extrabold text-gray-900 mt-2">Đã hoàn thành chương học!</h1>
+        <p class="text-gray-500 mt-1">
+            {% if chapter.title.lower().startswith('chương') or chapter.title.lower().startswith('chuong') or chapter.title.lower().startswith('bài') or chapter.title.lower().startswith('bai') %}
+                {{ chapter.title }}
+            {% else %}
+                Chương {{ local_chapter_number }}: {{ chapter.title }}
+            {% endif %}
+        </p>
+
+        <!-- Vòng tròn điểm số -->
+        <div class="mt-8 flex justify-center">
+            <div class="relative w-36 h-36 flex items-center justify-center rounded-full border-8 border-indigo-50">
+                <div class="absolute inset-0 rounded-full border-8 border-indigo-600" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: rotate({{ (result.score / result.total) * 360 }}deg); display: none;"></div>
+                <div class="text-center">
+                    <span class="text-4xl font-extrabold text-gray-900">{{ result.score }}</span>
+                    <span class="text-gray-400 text-xl">/{{ result.total }}</span>
+                    <p class="text-xs font-semibold text-indigo-600 mt-1">{{ result.percentage }}% Đúng</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 flex justify-center gap-4">
+            <a href="{{ url_for('practice_test', chapter_id=chapter.chapter_id) }}" class="px-6 py-3 bg-indigo-50 text-indigo-700 font-semibold rounded-xl hover:bg-indigo-100 transition-colors">Thi lại lần nữa</a>
+            <a href="{{ url_for('course_details', course_id=course.course_id) }}" class="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition-colors">Quay lại bài giảng</a>
+        </div>
+    </div>
+
+    <!-- Đánh giá năng lực M4 (MỚI) -->
+    {% if result.m4_analysis %}
+    <div class="bg-indigo-50/50 rounded-2xl shadow-sm border border-indigo-100 p-8 mb-8">
+        <div class="flex items-center gap-3 mb-4">
+            <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <h2 class="text-2xl font-bold text-gray-900">Phân tích năng lực (AI Module 4)</h2>
+        </div>
+        
+        <div class="bg-white rounded-xl p-5 border border-indigo-50 mb-6">
+            <p class="text-gray-600 mb-2">Hệ thống AI đã phân tích bài thi của bạn và đánh giá bạn thuộc nhóm năng lực:</p>
+            <div class="inline-flex items-center px-4 py-2 rounded-lg text-lg font-bold
+                {% if result.m4_analysis.performance_group == 'Xuất sắc toàn diện' %} bg-purple-100 text-purple-800
+                {% elif result.m4_analysis.performance_group == 'Khá giỏi & Vững chắc' %} bg-green-100 text-green-800
+                {% elif result.m4_analysis.performance_group == 'Nắm lý thuyết, yếu thực hành' %} bg-sky-100 text-sky-800
+                {% elif result.m4_analysis.performance_group == 'Thực hành tốt, hổng lý thuyết' %} bg-orange-100 text-orange-800
+                {% elif result.m4_analysis.performance_group == 'Trung bình khá, cần nỗ lực' %} bg-blue-100 text-blue-800
+                {% else %} bg-red-100 text-red-800 {% endif %}">
+                {{ result.m4_analysis.performance_group }}
+            </div>
+            
+            <div class="mt-4 flex gap-6 text-sm">
+                <div>Độ chính xác Lý thuyết: <span class="font-semibold text-gray-800">{{ result.m4_analysis.accuracy_recognition }}%</span></div>
+                <div>Độ chính xác Thực hành: <span class="font-semibold text-gray-800">{{ result.m4_analysis.accuracy_application }}%</span></div>
+            </div>
+        </div>
+
+        <h3 class="font-bold text-gray-900 mb-3 text-lg">💡 Gợi ý ôn tập dành riêng cho bạn:</h3>
+        <ul class="space-y-3">
+            {% for rec in result.m4_analysis.recommendations %}
+            <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-indigo-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span class="text-gray-700 leading-relaxed">{{ rec }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Review các câu hỏi -->
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Chi tiết bài làm</h2>
+    <div class="space-y-6">
+        {% for r in result.results %}
+        <div class="bg-white rounded-2xl shadow-sm border p-6 transition-all duration-300 {% if r.is_correct %}border-green-200 bg-green-50/10{% else %}border-red-200 bg-red-50/10{% endif %}" id="q-card-{{ r.question_id }}">
+            <div class="flex justify-between items-start mb-4">
+                <span class="text-sm font-semibold {% if r.is_correct %}text-green-600{% else %}text-red-600{% endif %} flex items-center gap-1">
+                    {% if r.is_correct %}
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    ĐÚNG
+                    {% else %}
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    SAI
+                    {% endif %}
+                </span>
+                
+                <button onclick="askAIToExplain({{ r.question_id }}, '{{ r.student_answer or '' }}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                    Hỏi AI giải thích câu này
+                </button>
+            </div>
+
+            <h3 class="text-lg font-bold text-gray-900 mb-6">{{ loop.index }}. {{ r.question_text }}</h3>
+
+            <!-- Các đáp án -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {% for key, val in r.options.items() %}
+                <div class="p-4 rounded-xl border flex items-center 
+                    {% if key == r.correct_answer %}
+                        border-green-500 bg-green-50 text-green-900 font-semibold
+                     {% elif key == r.student_answer and not r.is_correct %}
+                        border-red-500 bg-red-50 text-red-900 font-semibold
+                    {% else %}
+                        border-gray-200 text-gray-600
+                    {% endif %}">
+                    <span class="mr-2 font-medium">{{ key }}.</span>
+                    <span>{{ val }}</span>
+                    {% if key == r.correct_answer %}
+                        <span class="ml-auto text-xs bg-green-200 text-green-800 px-2 py-0.5 rounded-full font-bold">Đáp án đúng</span>
+                    {% elif key == r.student_answer %}
+                        <span class="ml-auto text-xs bg-red-200 text-red-800 px-2 py-0.5 rounded-full font-bold">Bạn chọn</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Giải thích đáp án tĩnh có sẵn từ hệ thống (MỚI) -->
+            {% if r.explanation %}
+            <div class="mt-4 p-4 bg-indigo-50/50 rounded-xl border border-indigo-150 text-sm text-gray-700">
+                <span class="font-bold text-indigo-800 block mb-1">💡 Giải thích của hệ thống:</span>
+                <p class="whitespace-pre-line">{{ r.explanation }}</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- FLOATING CHATBOX WIDGET -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        
+        <!-- Khung chat ẩn/hiện -->
+        <div id="ai-chat-window" class="hidden w-96 h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-150 flex flex-col overflow-hidden mb-4 transition-all duration-300">
+            <!-- Header khung chat -->
+            <div class="bg-indigo-600 px-4 py-3 flex items-center justify-between text-white">
+                <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded-full bg-green-400 border border-white animate-pulse"></span>
+                    <div>
+                        <p class="font-bold text-sm">Trợ lý học tập AI</p>
+                        <p class="text-[10px] text-indigo-200">Luôn sẵn sàng hỗ trợ bạn</p>
+                    </div>
+                </div>
+                <button onclick="toggleChatWindow()" class="hover:text-indigo-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Khu vực chứa các tin nhắn -->
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-gray-50 text-sm">
+                <div class="flex gap-2">
+                    <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold flex-shrink-0 text-xs">AI</div>
+                    <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 max-w-[80%] text-gray-800">
+                        Chào {{ session.user.username if session.user else session.guest_student_name }}! Mình là trợ lý AI Giáo dục. Bạn có câu hỏi nào cần giải thích hay muốn trao đổi sâu hơn về các câu hỏi trắc nghiệm của bài học này không?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khung soạn thảo tin nhắn -->
+            <div class="p-3 border-t border-gray-100 bg-white flex gap-2">
+                <input type="text" id="chat-input" placeholder="Nhập câu hỏi của bạn tại đây..." class="flex-1 border border-gray-200 rounded-xl px-4 py-2 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" onkeypress="handleKeyPress(event)">
+                <button onclick="sendChatMessage()" class="p-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors shadow-sm">
+                    <svg class="w-5 h-5 transform rotate-90" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bong bóng Chat Button -->
+        <button onclick="toggleChatWindow()" class="w-16 h-16 bg-indigo-600 rounded-full shadow-2xl flex items-center justify-center text-white hover:bg-indigo-700 transition-all duration-300 hover:scale-105 active:scale-95 transform">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+        </button>
+    </div>
+
+</div>
+
+<script>
+let chatHistory = [];
+const chatWindow = document.getElementById('ai-chat-window');
+const chatMessages = document.getElementById('chat-messages');
+const chatInput = document.getElementById('chat-input');
+
+function toggleChatWindow() {
+    chatWindow.classList.toggle('hidden');
+    if (!chatWindow.classList.contains('hidden')) {
+        chatInput.focus();
+    }
+}
+
+// Hàm gửi tin nhắn tự do cho AI
+async function sendChatMessage() {
+    const messageText = chatInput.value.trim();
+    if (!messageText) return;
+
+    // Hiển thị tin nhắn của user
+    appendMessage('user', messageText);
+    chatInput.value = '';
+
+    // Hiển thị trạng thái "đang suy nghĩ..." của AI
+    const typingIndicator = appendMessage('system', 'Trợ lý AI đang suy nghĩ...');
+
+    try {
+        const response = await fetch('/api/chat_with_ai', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                chapter_id: {{ chapter.chapter_id }},
+                message: messageText,
+                history: chatHistory
+            })
+        });
+
+        // Xóa trạng thái "đang suy nghĩ"
+        typingIndicator.remove();
+
+        if (response.ok) {
+            const data = await response.json();
+            if (data.success) {
+                appendMessage('model', data.reply);
+                // Lưu lịch sử hội thoại
+                chatHistory.push({ role: 'user', text: messageText });
+                chatHistory.push({ role: 'model', text: data.reply });
+            } else {
+                appendMessage('model', 'Đã xảy ra lỗi khi trao đổi với AI: ' + data.error);
+            }
+        } else {
+            appendMessage('model', 'Không thể kết nối đến máy chủ AI.');
+        }
+    } catch (error) {
+        typingIndicator.remove();
+        appendMessage('model', 'Lỗi mạng: ' + error.message);
+    }
+}
+
+// Hàm tự động gọi AI giải thích một câu hỏi cụ thể
+async function askAIToExplain(questionId, studentAnswer) {
+    // Tự động mở khung chat
+    chatWindow.classList.remove('hidden');
+
+    const promptMessage = `Giải thích giúp mình câu hỏi trắc nghiệm vừa rồi.`;
+    appendMessage('user', promptMessage);
+
+    const typingIndicator = appendMessage('system', 'Đang tải lời giải thích từ AI...');
+
+    try {
+        const response = await fetch('/api/explain_question', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                question_id: questionId,
+                student_answer: studentAnswer
+            })
+        });
+
+        typingIndicator.remove();
+
+        if (response.ok) {
+            const data = await response.json();
+            if (data.success) {
+                appendMessage('model', data.explanation);
+                chatHistory.push({ role: 'user', text: promptMessage });
+                chatHistory.push({ role: 'model', text: data.explanation });
+            } else {
+                appendMessage('model', 'Lỗi giải thích: ' + data.error);
+            }
+        } else {
+            appendMessage('model', 'Không thể lấy lời giải thích từ server.');
+        }
+    } catch (e) {
+        typingIndicator.remove();
+        appendMessage('model', 'Lỗi mạng: ' + e.message);
+    }
+}
+
+// Append tin nhắn vào khung chat
+function appendMessage(role, text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('flex', 'gap-2');
+
+    if (role === 'user') {
+        msgDiv.innerHTML = `
+            <div class="bg-indigo-600 text-white p-3 rounded-2xl shadow-sm ml-auto max-w-[80%]">
+                ${text}
+            </div>
+            <div class="w-8 h-8 rounded-full bg-indigo-200 flex items-center justify-center text-indigo-800 font-bold flex-shrink-0 text-xs">Bạn</div>
+        `;
+    } else if (role === 'model') {
+        msgDiv.innerHTML = `
+            <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold flex-shrink-0 text-xs">AI</div>
+            <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 max-w-[80%] text-gray-800 whitespace-pre-line">
+                ${text}
+            </div>
+        `;
+    } else { // System / Typing indicator
+        msgDiv.innerHTML = `
+            <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 font-bold flex-shrink-0 text-xs">...</div>
+            <div class="text-gray-400 italic p-3 max-w-[80%]">
+                ${text}
+            </div>
+        `;
+    }
+
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return msgDiv;
+}
+
+function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+        sendChatMessage();
+    }
+}
+</script>
+{% endblock %}

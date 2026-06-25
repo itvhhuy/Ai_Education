@@ -1,0 +1,4 @@
+C:\Users\PC\AppData\Local\Programs\Python\Python313\Scripts
+
+
+View advance system setting -> Advance -> enviroment variables... -> Path -> Thêm địa chỉ trên vào

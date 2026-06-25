@@ -1,0 +1,27 @@
+35: DANH MỤC BẢNG SỐ LIỆU
+36: DANH MỤC HÌNH VẼ
+37: DANH MỤC TỪ VIẾT TẮT
+48: DANH MỤC BẢNG SỐ LIỆU
+49: DANH MỤC HÌNH VẼ
+50: DANH MỤC TỪ VIẾT TẮT
+147: Cơ sở dữ liệu được thiết kế đạt chuẩn chuẩn hóa (Normalization) để tránh dư thừa dữ liệu. Bảng Chapters đóng vai trò trung tâm, lưu trữ toàn bộ tiến trình từ việc phân tích đề cương (subtopics, objectives) đến nội dung được AI tạo sinh (lecture_content, image_suggestion). Dưới đây là bảng thiết kế từ điển dữ liệu chi tiết cho toàn bộ hệ thống:
+148: Bảng 1: Users (Quản trị người dùng)
+150: Bảng 2: Courses (Quản lý Khóa học)
+152: Bảng 3: Chapters (Chương và Cấu trúc bài giảng)
+154: Bảng 4: Questions (Ngân hàng câu hỏi)
+156: Bảng 5: Students (Hồ sơ Sinh viên)
+158: Bảng 6: Student_Answers (Lịch sử làm bài thi)
+160: Bảng 7: Activity_Logs (Nhật ký hệ thống)
+167: Hình: [CHÈN ẢNH SƠ ĐỒ LUỒNG HOẠT ĐỘNG (FLOWCHART) CỦA MODULE 1 VÀO ĐÂY]
+175: Hình: [CHÈN ẢNH SƠ ĐỒ LUỒNG HOẠT ĐỘNG (FLOWCHART) CỦA MODULE 2 VÀO ĐÂY]
+181: Hình: [CHÈN ẢNH SƠ ĐỒ LUỒNG HOẠT ĐỘNG (FLOWCHART) CỦA MODULE 3 VÀO ĐÂY]
+185: Phần đột phá nhất của Module 4 là sự kết hợp giữa Machine Learning và Generative AI để tạo ra khâu Personalization (Cá nhân hóa). Khi các cụm sinh viên đã được định hình với các thông số điểm yếu/điểm mạnh thống kê rõ ràng, hệ thống tự động tổng hợp báo cáo và gửi lên Gemini API. Thông qua Prompt được thiết kế chuyên biệt cho vai trò Cố vấn Học tập, AI suy luận ra các "Khuyến nghị học tập cá nhân hóa" (Personalized Recommendations) mang tính chữa lành và hành động cao (Actionable Advice). Nhờ vậy, sinh viên nhận được một lộ trình ôn tập thiết kế riêng cho bản thân, tạo thành một vòng lặp khép kín hoàn hảo.
+
+Hình: [CHÈN ẢNH SƠ ĐỒ LUỒNG HOẠT ĐỘNG (FLOWCHART) CỦA MODULE 4 VÀO ĐÂY]
+198: Hình: Giao diện tạo khóa học mới và dán nội dung đề cương, hệ thống bóc tách thành danh sách các chương.
+213: Hình: Giao diện Tùy chọn Xuất tài liệu chứa 2 nút tải HTML E-Learning và PPTX.
+219: Hình: Ảnh mở file PowerPoint (.pptx) với bố cục 2 cột chứa mã nguồn code đẹp mắt.
+225: Hình: Ảnh trang Web bài giảng (.html) cực đẹp có tích hợp tô màu cú pháp đa thiết bị.
+239: Hình: Giao diện Ngân hàng câu hỏi của một chương, hiển thị danh sách các câu hỏi, đáp án đúng và cấp độ nhận thức.
+247: Hình: Dashboard phân tích kết quả học tập, biểu đồ K-Means phân nhóm sinh viên.
+253: Hình: Lời khuyên cá nhân hóa hiển thị chi tiết điểm mạnh, điểm yếu cho một sinh viên cụ thể.

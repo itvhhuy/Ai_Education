@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Thi thử - {{ chapter.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+    {% if not session.user and not session.guest_student_name %}
+    <!-- Form nhập tên cho khách vãng lai -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 text-center max-w-md mx-auto my-10">
+        <span class="text-indigo-600 text-sm font-semibold tracking-wider uppercase">Học viên tự do</span>
+        <h1 class="text-2xl font-bold text-gray-900 mt-2 mb-6">Nhập tên để bắt đầu làm bài</h1>
+        
+        <form action="{{ url_for('practice_start', chapter_id=chapter.chapter_id) }}" method="POST" class="space-y-4">
+            <div class="text-left">
+                <label for="student_name" class="block text-sm font-medium text-gray-700 mb-1">Họ và tên của bạn</label>
+                <input type="text" name="student_name" id="student_name" required placeholder="Ví dụ: Nguyễn Văn A" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500">
+            </div>
+            
+            <button type="submit" class="w-full py-3 bg-indigo-600 text-white font-semibold rounded-xl shadow-md hover:bg-indigo-700 transition-colors">
+                Bắt đầu làm bài thi
+            </button>
+        </form>
+        
+        <div class="mt-6 text-sm text-gray-400">
+            <a href="{{ url_for('course_details', course_id=course.course_id) }}" class="hover:text-indigo-500 underline">Quay lại trang chính</a>
+        </div>
+    </div>
+    {% else %}
+    <!-- Header bài thi -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
+        <span class="text-indigo-600 text-sm font-semibold tracking-wider uppercase">Luyện tập trắc nghiệm</span>
+        <h1 class="text-3xl font-extrabold text-gray-900 mt-2">
+            {% if chapter.title.lower().startswith('chương') or chapter.title.lower().startswith('chuong') or chapter.title.lower().startswith('bài') or chapter.title.lower().startswith('bai') %}
+                {{ chapter.title }}
+            {% else %}
+                Chương {{ local_chapter_number }}: {{ chapter.title }}
+            {% endif %}
+        </h1>
+        <p class="text-gray-500 mt-2">Khóa học: <span class="font-medium text-gray-800">{{ course.course_name }}</span></p>
+        
+        <div class="mt-6 flex items-center justify-between text-sm text-gray-500 border-t pt-4">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                <span>Tổng số câu hỏi: <strong>{{ questions|length }} câu</strong></span>
+            </div>
+            <div>
+                <a href="{{ url_for('course_details', course_id=course.course_id) }}" class="text-gray-500 hover:text-indigo-600 transition-colors">Hủy làm bài</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form làm bài thi -->
+    <form action="{{ url_for('practice_submit', chapter_id=chapter.chapter_id) }}" method="POST" id="quiz-form">
+        <div class="space-y-6">
+            {% for q in questions %}
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 transition-all duration-300 hover:shadow-md">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-sm font-semibold text-indigo-600">Câu {{ loop.index }}</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-800">
+                        {{ q.level }}
+                    </span>
+                </div>
+                
+                <h3 class="text-lg font-bold text-gray-900 mb-6">{{ q.question_text }}</h3>
+                
+                <!-- Các lựa chọn trắc nghiệm -->
+                <div class="space-y-3">
+                    {% for key, val in q.options.items() %}
+                    <label class="relative flex items-center p-4 rounded-xl border border-gray-200 cursor-pointer transition-all duration-200 hover:bg-gray-50 hover:border-indigo-300">
+                        <input type="radio" name="question_{{ q.question_id }}" value="{{ key }}" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                        <span class="ml-3 font-medium text-gray-900">{{ key }}.</span>
+                        <span class="ml-2 text-gray-700">{{ val }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-8 flex justify-end">
+            <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-indigo-600 text-white font-semibold rounded-xl shadow-lg hover:bg-indigo-700 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0">
+                Nộp bài và xem kết quả
+            </button>
+        </div>
+    </form>
+    {% endif %}
+</div>
+
+<script>
+// Thêm chút tương tác CSS cho các đáp án khi được chọn
+document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        // Tìm tất cả các label trong nhóm câu hỏi này
+        const name = this.getAttribute('name');
+        document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+            r.closest('label').classList.remove('bg-indigo-50', 'border-indigo-400', 'ring-2', 'ring-indigo-200');
+        });
+        
+        // Thêm class highlight cho label được chọn
+        if (this.checked) {
+            this.closest('label').classList.add('bg-indigo-50', 'border-indigo-400', 'ring-2', 'ring-indigo-200');
+        }
+    });
+});
+</script>
+{% endblock %}

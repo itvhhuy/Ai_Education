@@ -1,0 +1,219 @@
+BỘ GIÁO DỤC VÀ ĐÀO TẠO
+TRƯỜNG ĐẠI HỌC KINH TẾ CÔNG NGHIỆP LONG AN
+--------------------------------------------------
+BÁO CÁO TỔNG KẾT
+ĐỀ TÀI NGHIÊN CỨU KHOA HỌC CẤP CƠ SỞ
+XÂY DỰNG HỆ THỐNG TRÍ TUỆ NHÂN TẠO THÍCH ỨNG: TỰ ĐỘNG HÓA HỌC LIỆU, PHÂN TÍCH ĐA CHIỀU VÀ CÁ NHÂN HÓA LỘ TRÌNH HỌC TẬP
+CHỦ NHIỆM ĐỀ TÀI: VÕ HOÀNG HUY
+ĐƠN VỊ: KHOA CÔNG NGHỆ THÔNG TIN
+TÂY NINH - NĂM 2026
+MỤC LỤC
+MỤC LỤC
+DANH MỤC BẢNG SỐ LIỆU
+DANH MỤC HÌNH VẼ
+DANH MỤC TỪ VIẾT TẮT
+THÔNG TIN KẾT QUẢ NGHIÊN CỨU CỦA ĐỀ TÀI
+THÔNG TIN VỀ CÁN BỘ GIẢNG VIÊN CHỊU TRÁCH NHIỆM CHÍNH THỰC HIỆN ĐỀ TÀI
+CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI NGHIÊN CỨU
+CHƯƠNG 2. TỔNG QUAN LÝ THUYẾT VÀ CÁC NGHIÊN CỨU TRƯỚC
+CHƯƠNG 3. PHƯƠNG PHÁP NGHIÊN CỨU
+CHƯƠNG 4. KẾT QUẢ NGHIÊN CỨU
+CHƯƠNG 5. KẾT LUẬN VÀ KHUYẾN NGHỊ
+TÀI LIỆU THAM KHẢO
+PHỤ LỤC
+DANH MỤC BẢNG SỐ LIỆU
+DANH MỤC HÌNH VẼ
+DANH MỤC TỪ VIẾT TẮT
+AI: Trí tuệ nhân tạo (Artificial Intelligence)
+LLM: Mô hình ngôn ngữ lớn (Large Language Model)
+GenAI: Trí tuệ nhân tạo tạo sinh (Generative AI)
+LMS: Hệ thống quản lý học tập (Learning Management System)
+RAG: Xây dựng sinh văn bản bổ sung bằng truy xuất (Retrieval-Augmented Generation)
+THÔNG TIN KẾT QUẢ NGHIÊN CỨU CỦA ĐỀ TÀI
+1. Thông tin chung
+- Tên đề tài: Xây dựng Hệ thống Trí tuệ Nhân tạo Thích ứng: Tự động hóa Học liệu, Phân tích Đa chiều và Cá nhân hóa Lộ trình Học tập
+- Chủ nhiệm đề tài: Võ Hoàng Huy
+- Đơn vị: Trung tâm Công nghệ thông tin và thư viện
+2. Mục tiêu đề tài
+Đề tài được thực hiện nhằm mục tiêu thiết kế và phát triển một nền tảng Web thông minh ứng dụng Trí tuệ Nhân tạo (Generative AI) và Khai phá dữ liệu (Data Mining) để hỗ trợ giảng viên trong việc biên soạn học liệu (từ đề cương, slide bài giảng, ngân hàng câu hỏi) và cá nhân hóa trải nghiệm học tập của sinh viên thông qua thuật toán phân cụm K-Means. Qua đó, nghiên cứu hướng tới việc nâng cao hiệu quả và chất lượng giáo dục trong bối cảnh chuyển đổi số.
+3. Tính mới và sáng tạo
+Tính mới: Đề tài mang lại một giải pháp cải tiến mạnh mẽ trong việc ứng dụng Trí tuệ nhân tạo vào giáo dục thông qua quy trình tích hợp toàn vẹn từ Đề cương (Syllabus) đến học liệu hoàn chỉnh. Điểm mới của nghiên cứu nằm ở việc vận dụng sáng tạo kỹ thuật Structured Outputs và Multi-shot Prompting với Google Gemini 2.5 Flash, giải quyết triệt để bài toán kiểm soát chất lượng nội dung bài giảng theo đúng chuẩn mực của thang đo nhận thức Bloom.
+Sáng tạo: Sự kết hợp độc đáo giữa Mô hình ngôn ngữ lớn (LLM) và thuật toán phân cụm (K-Means Clustering). Hệ thống không chỉ tạo học liệu mà còn có khả năng thu thập lịch sử học tập, tự động phân nhóm sinh viên (ví dụ: nhóm học vẹt, nhóm bất cẩn), và gọi ngược LLM để sinh ra 'Lời khuyên cá nhân hóa' dành riêng cho từng cụm sinh viên, khắc phục nhược điểm học tập đồng nhất của mô hình giáo dục cũ.
+4. Kết quả nghiên cứu
+Nghiên cứu đã xây dựng thành công phần mềm Web bằng ngôn ngữ Python (Flask) tích hợp Gemini API, với 4 Module cốt lõi: (1) Trích xuất đề cương Syllabus, (2) Tạo bài giảng đa định dạng (HTML/PPTX), (3) Sinh ngân hàng câu hỏi chuẩn Bloom và AI Tutor, (4) Phân tích hành vi và cá nhân hóa lộ trình. Hệ thống vận hành trơn tru với độ ổn định cao, vượt qua mọi kịch bản kiểm thử.
+5. Đóng góp cho giáo dục và khả năng ứng dụng
+Đóng góp: Cung cấp bằng chứng thực tiễn về việc ứng dụng AI có trách nhiệm (Responsible AI) vào giáo dục. Tiết kiệm hàng trăm giờ lao động cho giảng viên trong việc biên soạn và thiết kế bài giảng. Sinh viên được trải nghiệm một lộ trình học tập thấu hiểu, có AI trợ giảng mọi lúc mọi nơi.
+THÔNG TIN VỀ CÁN BỘ GIẢNG VIÊN CHỊU TRÁCH NHIỆM CHÍNH THỰC HIỆN ĐỀ TÀI
+Họ và tên: Võ Hoàng Huy
+Trình độ chuyên môn: Công nghệ Thông tin
+Học hàm/học vị: Kỹ sư
+Chức vụ: Chuyên viên
+Đơn vị: TT CÔNG NGHỆ THÔNG TIN VÀ THƯ VIỆN
+Email: vo.huy@daihoclongan.edu.vn
+SĐT: 0939917669
+Địa chỉ: 167/6 ấp Đông Định, phường Cao Lãnh, Đồng Tháp
+CHƯƠNG 1. TỔNG QUAN ĐỀ TÀI NGHIÊN CỨU
+1.1. Tổng quan tình hình nghiên cứu và Bối cảnh
+Trong kỷ nguyên công nghiệp 4.0 và đặc biệt là sau đại dịch COVID-19, quá trình chuyển đổi số trong giáo dục đại học đã trở thành một yêu cầu mang tính sống còn đối với các cơ sở đào tạo. Sự ra đời và phát triển vũ bão của Trí tuệ Nhân tạo (AI), đặc biệt là AI Tạo sinh (Generative AI) với các mô hình ngôn ngữ lớn như ChatGPT của OpenAI, Gemini của Google, đã làm thay đổi hoàn toàn cách thức con người tương tác với tri thức. Trong giáo dục, AI không chỉ còn là một công cụ hỗ trợ tìm kiếm thông tin đơn thuần mà đã tiến hóa thành một "trợ giảng ảo" (virtual teaching assistant), có khả năng tư duy, phân tích ngữ cảnh và sáng tạo nội dung.
+Mặc dù tiềm năng của AI là vô cùng lớn, nhưng việc ứng dụng công nghệ này vào quá trình giảng dạy thực tế tại Việt Nam nói chung và tại Trường Đại học Kinh tế Công nghiệp Long An nói riêng vẫn còn nhiều rào cản. Các giải pháp hiện tại trên thị trường thường phân mảnh và rời rạc. Ví dụ, giảng viên có thể dùng ChatGPT để soạn nội dung, sau đó dùng Gamma hoặc Tome để làm slide trình chiếu, và dùng một nền tảng thứ ba để tạo câu hỏi trắc nghiệm. Sự thiếu đồng bộ này không những không tiết kiệm thời gian mà còn gây khó khăn trong việc quản lý chất lượng và tính nhất quán của tài liệu môn học.
+Hơn nữa, một thách thức lớn trong giáo dục đại học là sĩ số lớp đông, khiến giảng viên khó có thể theo sát và cá nhân hóa lộ trình học tập cho từng cá nhân sinh viên. Việc phân tích điểm số thường chỉ dừng lại ở mức độ thống kê cơ bản (trung bình, khá, giỏi) mà chưa đi sâu vào việc phân tích "lỗ hổng kiến thức" dựa trên các chuẩn đầu ra hoặc thang đo nhận thức.
+Đứng trước bối cảnh đó, đề tài nghiên cứu này được hình thành nhằm giải quyết bài toán cốt lõi: Làm thế nào để tích hợp sức mạnh của Generative AI và thuật toán Khai phá dữ liệu vào một nền tảng duy nhất, khép kín từ khâu đọc hiểu đề cương (Syllabus), tự động hóa biên soạn bài giảng, tạo câu hỏi kiểm tra, cho đến việc chẩn đoán năng lực và cá nhân hóa việc học cho sinh viên.
+1.2. Tính cấp thiết của đề tài nghiên cứu
+Tính cấp thiết của đề tài được thể hiện qua ba phương diện chính:
+Thứ nhất, về khía cạnh tối ưu hóa thời gian và công sức giảng dạy: Một giảng viên đại học thường phải dành từ 10 đến 20 giờ đồng hồ chỉ để chuẩn bị học liệu (giáo trình, bài giảng trình chiếu, hệ thống bài tập và ngân hàng câu hỏi) cho một chương học mới. Đây là những công việc mang tính lặp lại và tiêu tốn rất nhiều thời gian, làm giảm đi quỹ thời gian dành cho nghiên cứu khoa học và các hoạt động tương tác sâu với người học. Bằng việc ứng dụng các Mô hình Ngôn ngữ Lớn (LLMs), hệ thống có thể tự động hóa đến 80% khối lượng công việc này, xuất ra các tài liệu đúng định dạng mong muốn chỉ trong vài phút.
+Thứ hai, về khía cạnh nâng cao chất lượng giáo dục thông qua cá nhân hóa: Mô hình giáo dục "một kích cỡ vừa cho tất cả" (one-size-fits-all) đã bộc lộ nhiều điểm yếu. Sinh viên có xuất phát điểm, tốc độ tiếp thu và phong cách học tập khác nhau. Nếu không có sự can thiệp và chẩn đoán kịp thời, những lỗ hổng kiến thức nhỏ ở các chương đầu sẽ tích tụ và dẫn đến sự sa sút kết quả ở cuối kỳ. Việc ứng dụng thuật toán phân cụm K-Means Clustering trên dữ liệu học tập giúp hệ thống phát hiện sớm các nhóm sinh viên có đặc thù giống nhau (ví dụ: nhóm học vẹt, nhóm hổng kiến thức căn bản), từ đó tự động đưa ra các lời khuyên hoặc bài tập bổ trợ mang tính cá nhân hóa cao.
+Thứ ba, về khía cạnh chiến lược phát triển của nhà trường: Trường Đại học Kinh tế Công nghiệp Long An đang trong quá trình đẩy mạnh chuyển đổi số toàn diện. Việc nghiên cứu và phát triển thành công một hệ thống phần mềm AI nội bộ (In-house) không chỉ giúp tự chủ về mặt công nghệ, bảo mật dữ liệu học thuật, mà còn nâng cao vị thế và năng lực cạnh tranh của nhà trường trong hệ thống giáo dục đại học quốc gia.
+1.3. Mục tiêu nghiên cứu
+Mục tiêu tổng quát của đề tài là xây dựng thành công một ứng dụng web thông minh, tích hợp liền mạch công nghệ Trí tuệ Nhân tạo Tạo sinh và Thuật toán Học máy nhằm hỗ trợ giảng viên tự động hóa toàn bộ quy trình biên soạn học liệu từ đề cương môn học, đồng thời cung cấp các công cụ phân tích dữ liệu đa chiều để cá nhân hóa lộ trình học tập cho sinh viên.
+Để đạt được mục tiêu tổng quát trên, đề tài xác định các mục tiêu cụ thể như sau:
+Nghiên cứu và xây dựng Module phân tích cấu trúc đề cương (Syllabus Parser): Tự động bóc tách thông tin chương mục, phân tích văn bản để nội suy các chuẩn đầu ra (Objectives) và từ khóa trọng tâm (Keywords) thông qua việc kết hợp biểu thức chính quy (Regex) và LLMs.
+Xây dựng Module tạo sinh học liệu tự động (Content Generator): Tự động hóa việc viết chi tiết nội dung bài giảng và tích hợp thư viện xử lý tài liệu để sinh ra học liệu đa định dạng, bao gồm tệp trình chiếu PowerPoint (.pptx) có cấu trúc 2 cột thông minh và định dạng Web E-learning (.html) siêu nhẹ, tích hợp sẵn tô màu cú pháp.
+Phát triển Module tự động sinh ngân hàng câu hỏi (Question Generator): Ứng dụng kỹ thuật Prompt Engineering để điều khiển AI sinh ra các bộ câu hỏi trắc nghiệm khách quan đa dạng, trải đều ở các cấp độ nhận thức của Thang đo Bloom (Nhận biết, Thông hiểu, Vận dụng), có kèm theo giải thích đáp án chi tiết.
+Triển khai Module phân tích học tập (Student Analyzer): Xây dựng thuật toán tiền xử lý dữ liệu và áp dụng thuật toán phân cụm K-Means để gom nhóm sinh viên dựa trên mô hình dữ liệu điểm số, từ đó thiết lập cơ chế tự động đưa ra các khuyến nghị ôn tập cá nhân hóa.
+Triển khai và tích hợp hệ thống: Đóng gói toàn bộ các module thành một ứng dụng web hoàn chỉnh, có giao diện thân thiện với người dùng (giảng viên), và lưu trữ dữ liệu an toàn trên hệ quản trị cơ sở dữ liệu quan hệ.
+1.4. Đối tượng và phạm vi nghiên cứu
+Đối tượng nghiên cứu: Đề tài tập trung nghiên cứu hành vi tạo sinh ngôn ngữ và tư duy logic của Mô hình Ngôn ngữ Lớn (cụ thể là Google Gemini) trong ngữ cảnh sư phạm, cũng như nghiên cứu phương pháp phân cụm dữ liệu phi cấu trúc để tìm ra các mẫu (patterns) trong hành vi học tập của sinh viên.
+Phạm vi nghiên cứu:
+- Về mặt quy mô ứng dụng: Đề tài giới hạn việc xây dựng hệ thống phần mềm hướng đến đối tượng người dùng chính là Giảng viên. Phần dữ liệu sinh viên trong phiên bản hiện tại được sử dụng dưới dạng dữ liệu mô phỏng (Simulated Data) để kiểm chứng tính đúng đắn của thuật toán K-Means.
+- Về mặt công nghệ: Sử dụng ngôn ngữ lập trình Python làm nòng cốt. Khung làm việc (Framework) Web là Flask. Cơ sở dữ liệu được chọn là SQLite nhằm đảm bảo tính gọn nhẹ và dễ dàng đóng gói. Công cụ AI trung tâm là API Google Gemini phiên bản 2.5 Flash, kết hợp với Google Custom Search API để truy xuất hình ảnh trực tuyến.
+- Không gian và thời gian thực hiện: Nghiên cứu được tiến hành và kiểm thử trong khuôn khổ Khoa Công nghệ Thông tin, Trường Đại học KTCN Long An, hoàn thành trong năm 2026.
+CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ TỔNG QUAN NGHIÊN CỨU
+2.1. Trí tuệ Nhân tạo Tạo sinh và Kiến trúc Transformer
+Trí tuệ nhân tạo tạo sinh (Generative AI - GenAI) là một bước tiến mang tính cách mạng trong lĩnh vực Khoa học Máy tính. Khác với AI phân tích (Analytical AI) chỉ tập trung vào việc phân loại hoặc dự đoán dựa trên dữ liệu có sẵn, GenAI có khả năng sáng tạo ra những nội dung hoàn toàn mới, chưa từng tồn tại trước đó, bao gồm văn bản, hình ảnh, âm thanh, mã nguồn và thậm chí là cấu trúc phân tử sinh học. Sự đột phá này mở ra những tiềm năng to lớn trong việc tự động hóa các tác vụ sáng tạo mà trước đây được cho là độc quyền của trí tuệ con người.
+Cốt lõi của sự bùng nổ GenAI hiện đại nằm ở kiến trúc Transformer, được các nhà nghiên cứu của Google công bố lần đầu tiên vào năm 2017 qua bài báo khoa học nổi tiếng "Attention Is All You Need". Trước khi Transformer ra đời, các mô hình Xử lý ngôn ngữ tự nhiên (NLP) chủ yếu dựa trên Mạng nơ-ron hồi quy (Recurrent Neural Networks - RNNs) hoặc Bộ nhớ ngắn hạn dài (Long Short-Term Memory - LSTM). Các mô hình này xử lý dữ liệu theo tuần tự (từ trái qua phải), dẫn đến tốc độ huấn luyện chậm và hiện tượng "quên" (vanishing gradient) khi đối mặt với các đoạn văn bản dài. Nghĩa là mô hình rất khó để nhớ và kết nối một từ xuất hiện ở đầu đoạn văn với một từ ở cuối đoạn văn.
+Kiến trúc Transformer giải quyết triệt để vấn đề này bằng cách loại bỏ hoàn toàn tính tuần tự và thay thế bằng cơ chế "Tự chú ý" (Self-Attention). Cơ chế này cho phép mô hình, khi xem xét một từ cụ thể, có thể đồng thời "chú ý" đến tất cả các từ khác trong câu để hiểu được ngữ cảnh bao quanh nó. Nhờ việc xử lý song song toàn bộ chuỗi dữ liệu, Transformer có thể được huấn luyện trên các cụm GPU siêu máy tính với khối lượng dữ liệu khổng lồ (hàng nghìn tỷ từ), từ đó khai sinh ra các Mô hình Ngôn ngữ Lớn (Large Language Models - LLMs) như GPT-3, GPT-4 của OpenAI, hay PaLM và Gemini của Google.
+Trong phạm vi đề tài này, mô hình Google Gemini 2.5 Flash được lựa chọn làm động cơ AI cốt lõi. Gemini là một mô hình đa phương thức tự nhiên (natively multimodal), nghĩa là nó được huấn luyện từ đầu trên nhiều loại dữ liệu (văn bản, mã lập trình, hình ảnh, âm thanh) thay vì chỉ ghép nối các mô hình đơn lẻ lại với nhau. Phiên bản "Flash" được Google tối ưu hóa đặc biệt về mặt hiệu năng (tốc độ suy luận cao) và chi phí thấp, nhưng vẫn giữ được cửa sổ ngữ cảnh (Context Window) vô cùng rộng lớn. Cửa sổ ngữ cảnh lớn cho phép hệ thống truyền toàn bộ đề cương môn học dài hàng chục trang vào bộ nhớ tạm của mô hình trong một lần gọi API duy nhất, đảm bảo tính liên kết và không bị mất mát thông tin khi sinh tài liệu.
+2.2. Kỹ thuật Prompt Engineering và Structured Outputs
+Việc giao tiếp với các LLMs để khai thác tối đa sức mạnh của chúng không đơn giản chỉ là gõ các câu hỏi thông thường. Quá trình thiết kế, tối ưu hóa và tinh chỉnh các câu lệnh đầu vào để hướng dẫn AI thực hiện chính xác các tác vụ phức tạp được gọi là Kỹ sư câu lệnh (Prompt Engineering). Trong hệ thống học liệu tự động, Prompt Engineering đóng vai trò quyết định đến độ chính xác về mặt học thuật và định dạng của kết quả đầu ra.
+Đề tài đã áp dụng một hệ thống các kỹ thuật Prompt Engineering nâng cao:
+Thứ nhất, System Role Assignment (Gán vai trò hệ thống): Thay vì yêu cầu AI thực hiện việc viết bài như một cỗ máy, hệ thống luôn bắt đầu prompt bằng việc thiết lập một nhân dạng (persona). Ví dụ: "Bạn là một Giáo sư đại học với 20 năm kinh nghiệm biên soạn giáo trình chuyên ngành và thiết kế câu hỏi trắc nghiệm chuẩn mực". Việc gán vai trò này kích hoạt các trọng số nơ-ron liên quan đến văn phong học thuật, mức độ chuyên sâu và sự nghiêm túc trong việc trình bày kiến thức.
+Thứ hai, Few-Shot Prompting (Học qua ví dụ): LLMs đôi khi không hiểu chính xác định dạng kết quả mong muốn nếu chỉ mô tả bằng lời. Hệ thống chèn trực tiếp vào prompt các ví dụ mẫu (câu hỏi trắc nghiệm tốt, cấu trúc json mong muốn). Bằng việc cung cấp từ 2 đến 3 ví dụ (few-shot), mô hình có thể nhận diện ra pattern (mẫu) và bắt chước hoàn hảo cấu trúc đó cho hàng chục câu hỏi tiếp theo.
+Thứ ba, kỹ thuật Chain-of-Thought (Chuỗi tư duy): Đối với các tác vụ tạo sinh câu hỏi ở mức độ Vận dụng, hệ thống yêu cầu AI phải "suy nghĩ từng bước một" (think step-by-step). AI được yêu cầu đầu tiên phải xác định khái niệm cốt lõi, sau đó xây dựng một tình huống thực tế, rồi mới suy xuất ra câu hỏi và 4 phương án trả lời. Kỹ thuật này giảm thiểu đáng kể hiện tượng "ảo giác" (hallucination) - tức là AI tự bịa ra các thông tin sai lệch.
+Một khía cạnh kỹ thuật cực kỳ quan trọng khác được áp dụng là Structured Outputs (Đầu ra có cấu trúc). Điểm yếu lớn nhất của việc tích hợp LLM vào các phần mềm là AI thường trả về chuỗi văn bản tự do (free-text), có thể kèm theo các lời chào hỏi dư thừa ("Dưới đây là kết quả của bạn..."), dẫn đến việc hệ thống phần mềm bị lỗi khi cố gắng giải mã (parse) chuỗi văn bản đó thành dạng JSON (JSONDecodeError). Để khắc phục triệt để, hệ thống sử dụng tham số "response_schema" kết hợp với thư viện Pydantic trong Python, ép buộc mô hình Gemini phải xuất dữ liệu trả về tuân thủ nghiêm ngặt theo một cấu trúc JSON định sẵn.
+2.3. Khung nhận thức Bloom (Bloom's Taxonomy) trong đánh giá giáo dục
+Thang đo nhận thức Bloom được khởi xướng bởi nhà tâm lý học giáo dục Benjamin Bloom vào năm 1956 và sau đó được Lorin Anderson cùng các cộng sự chỉnh sửa lại vào năm 2001. Đây là khung lý thuyết kinh điển và được sử dụng rộng rãi nhất trên thế giới để phân loại các mục tiêu giáo dục theo mức độ phức tạp của tư duy nhận thức. Việc tạo ra một ngân hàng câu hỏi đa dạng là thách thức lớn. Hệ thống của chúng tôi được lập trình để tự động tạo câu hỏi trải đều ở các cấp độ, với các lời giải thích chi tiết cho từng phương án đúng/sai.
+Nguồn: Thiết kế của tác giả
+2.4. Khai phá Dữ liệu Giáo dục (EDM) và Thuật toán K-Means Clustering
+Khai phá Dữ liệu Giáo dục (Educational Data Mining - EDM) là một lĩnh vực nghiên cứu liên ngành áp dụng các kỹ thuật khai phá dữ liệu, học máy và thống kê vào các kho dữ liệu lớn phát sinh từ quá trình học tập. Mục tiêu của EDM là hiểu rõ hơn hành vi của người học, dự đoán kết quả học tập và thiết kế các biện pháp can thiệp sư phạm phù hợp.
+Một trong những kỹ thuật học máy phổ biến nhất trong EDM để khám phá cấu trúc ẩn của dữ liệu là Phân cụm (Clustering). Đây là phương pháp Học không giám sát (Unsupervised Learning), nghĩa là thuật toán tự động tìm ra các nhóm (cụm) dữ liệu có tính chất tương đồng mà không cần nhãn dữ liệu có sẵn. Trong đề tài này, thuật toán K-Means Clustering được chọn làm hạt nhân cho Module 4.
+Nguyên lý hoạt động của thuật toán K-Means:
+1. Khởi tạo: Chọn ngẫu nhiên K điểm dữ liệu làm tâm cụm (centroids) ban đầu, trong đó K là số lượng cụm mong muốn (được xác định trước thông qua phương pháp Elbow hoặc Silhouette).
+2. Gán cụm: Tính toán khoảng cách (thường sử dụng khoảng cách Euclidean) từ mỗi điểm dữ liệu sinh viên đến K tâm cụm. Điểm dữ liệu sẽ được gán vào cụm có khoảng cách từ nó đến tâm cụm là nhỏ nhất. Công thức tính khoảng cách Euclidean trong không gian n chiều: d(x, y) = sqrt(sum((x_i - y_i)^2)).
+3. Cập nhật tâm cụm: Sau khi tất cả các điểm đã được gán vào cụm, tính toán lại vị trí tâm của mỗi cụm bằng cách lấy giá trị trung bình (mean) tọa độ của tất cả các điểm trong cụm đó.
+4. Lặp: Lặp lại quá trình bước 2 và bước 3 cho đến khi các tâm cụm không còn thay đổi vị trí đáng kể (hội tụ), hoặc đạt đến số lần lặp tối đa.
+Ứng dụng trong hệ thống: Dữ liệu đầu vào cho K-Means không chỉ là điểm số tổng, mà là một vector đa chiều bao gồm tỷ lệ trả lời đúng ở các cấp độ Bloom khác nhau (Nhận biết, Thông hiểu, Vận dụng). Kết quả phân cụm sẽ tự động vạch ra ranh giới giữa các nhóm sinh viên, ví dụ nhóm 'Học vẹt' hoặc 'Yếu toàn diện'. Dựa trên các Centroids của từng cụm, hệ thống dùng thuật toán nội suy để in ra các Lời khuyên cá nhân hóa cụ thể.
+CHƯƠNG 3. PHƯƠNG PHÁP NGHIÊN CỨU VÀ CÔNG NGHỆ PHÁT TRIỂN HỆ THỐNG
+3.1. Phương pháp và Quy trình phát triển phần mềm
+Đề tài áp dụng phương pháp luận phát triển phần mềm Agile linh hoạt, cụ thể là mô hình Scrum quy mô nhỏ. Khác với mô hình Thác nước (Waterfall) truyền thống mang tính tuần tự cứng nhắc, phương pháp Agile cho phép chia nhỏ toàn bộ khối lượng công việc thành các phân hệ (Modules) độc lập. Mỗi phân hệ trải qua quá trình phát triển lặp (Iterative), bao gồm: Phân tích yêu cầu -> Thiết kế cấu trúc -> Viết mã lập trình -> Kiểm thử với dữ liệu thực -> Tinh chỉnh cấu trúc Prompt.
+Việc ứng dụng AI, đặc biệt là LLMs, có đặc thù không mang tính tất định tuyệt đối (non-deterministic). Nghĩa là với cùng một câu lệnh đầu vào, mô hình có thể trả về các định dạng văn bản hơi khác nhau. Do đó, phương pháp Agile rất phù hợp vì nó cho phép tinh chỉnh liên tục các Prompt (Kỹ sư câu lệnh) sau mỗi lần kiểm thử (trial and error) để đạt được sự ổn định cao nhất trước khi tích hợp vào hệ thống tổng thể.
+3.2. Cấu trúc Kiến trúc Hệ thống (System Architecture)
+Hệ thống được thiết kế theo mô hình Client-Server hiện đại, chia tách rõ ràng giữa ba lớp: Presentation Layer (Giao diện hiển thị), Application Layer (Xử lý nghiệp vụ), và Data Access Layer (Lưu trữ dữ liệu).
+- Lớp Giao diện (Frontend): Được xây dựng bằng HTML5, CSS3 và JavaScript thuần. Hệ thống sử dụng Tailwind CSS hoặc Bootstrap để thiết kế giao diện dạng bảng điều khiển (Dashboard) tối giản, hiện đại và thân thiện với thao tác của giảng viên. Các kỹ thuật AJAX/Fetch API được sử dụng để giao tiếp bất đồng bộ với máy chủ, giúp giao diện hiển thị các tiến trình tải (Loading Spinners) mượt mà khi phải chờ AI sinh nội dung (một quá trình thường mất từ 10 đến 30 giây).
+- Lớp Nghiệp vụ (Backend): Python được chọn làm ngôn ngữ chủ đạo nhờ hệ sinh thái thư viện AI và xử lý dữ liệu vô song. Web framework Flask được sử dụng làm lõi điều phối hệ thống. Flask đóng vai trò tiếp nhận các yêu cầu HTTP từ giao diện, xác thực quyền truy cập, và định tuyến (routing) dữ liệu đến 4 Module xử lý AI tương ứng.
+- Lớp Dữ liệu (Database): Sử dụng hệ quản trị cơ sở dữ liệu quan hệ SQLite (tích hợp sẵn trong Python) để lưu trữ toàn bộ thông tin hệ thống, đảm bảo tính gọn nhẹ, không yêu cầu cài đặt máy chủ CSDL phức tạp bên ngoài nhưng vẫn đáp ứng đầy đủ tính toàn vẹn dữ liệu thông qua ràng buộc khóa chính, khóa ngoại.
+- Lớp Tích hợp ngoại vi và Render tài liệu: Lớp nghiệp vụ giao tiếp chặt chẽ với Google Gemini API (thông qua SDK `google-genai`) để xử lý văn bản, và sử dụng thư viện `python-pptx` để xử lý file trình chiếu, thư viện `markdown` để dịch thuật bài giảng sang định dạng Web tĩnh (HTML) nhúng sẵn TailwindCSS.
+3.3. Thiết kế Cơ sở dữ liệu và Từ điển Dữ liệu (Data Dictionary)
+Cơ sở dữ liệu được thiết kế đạt chuẩn chuẩn hóa (Normalization) để tránh dư thừa dữ liệu. Bảng Chapters đóng vai trò trung tâm, lưu trữ toàn bộ tiến trình từ việc phân tích đề cương (subtopics, objectives) đến nội dung được AI tạo sinh (lecture_content, image_suggestion). Dưới đây là bảng thiết kế từ điển dữ liệu chi tiết cho toàn bộ hệ thống:
+Bảng 1: Users (Quản trị người dùng)
+Bảng 2: Courses (Quản lý Khóa học)
+Bảng 3: Chapters (Chương và Cấu trúc bài giảng)
+Bảng 4: Questions (Ngân hàng câu hỏi)
+Bảng 5: Students (Hồ sơ Sinh viên)
+Bảng 6: Student_Answers (Lịch sử làm bài thi)
+Bảng 7: Activity_Logs (Nhật ký hệ thống)
+3.4. Thiết kế chi tiết Module 1: Syllabus Parser
+Module 1 đóng vai trò là cửa ngõ giao tiếp đầu tiên giữa người dùng và hệ thống, làm nhiệm vụ chuyển đổi đề cương môn học dạng văn bản tự do phi cấu trúc thành cấu trúc dữ liệu phân cấp chặt chẽ. Để giải quyết tính đa dạng trong cách soạn thảo của các giảng viên khác nhau, hệ thống sử dụng một chuỗi các Biểu thức chính quy (Regular Expressions - Regex) đa tầng. Thuật toán sẽ tìm kiếm các mẫu (patterns) nhận diện linh hoạt như "Chương X", "Phần Y", hoặc "Bài Z" để bóc tách chính xác vị trí bắt đầu và kết thúc của từng phần. Trong quá trình này, một bộ tiền xử lý (pre-processor) được kích hoạt để chuẩn hóa văn bản, loại bỏ các ký tự điều khiển ẩn, khoảng trắng thừa, và hợp nhất các đoạn ngắt dòng bị lỗi do quá trình copy-paste từ Microsoft Word.
+Sau khi văn bản được phân mảnh thành công thành các khối độc lập tương ứng với từng chương, hệ thống bước vào giai đoạn trích xuất ngữ nghĩa cốt lõi. Thuật toán sẽ cô lập đoạn văn bản mô tả dưới mỗi chương và gọi hàm API của mô hình ngôn ngữ lớn (LLM - Gemini 2.5 Flash) thông qua kỹ thuật Prompt Engineering. Câu lệnh được thiết kế với ngữ cảnh học thuật rõ ràng: "Dựa vào đoạn mô tả này, hãy đóng vai trò là một chuyên gia sư phạm, phân tích và trích xuất 3-5 chuẩn đầu ra (Objectives) và 5 từ khóa cốt lõi (Keywords) đại diện cho chương học này".
+Điểm nổi bật của module này là việc áp dụng cơ chế xử lý ngoại lệ (Fallback Mechanism). Nếu cấu trúc đề cương không tuân theo chuẩn phân "Phần" lớn, thuật toán sẽ tự động hạ cấp xuống việc phân tách trực tiếp theo "Chương". Toàn bộ dữ liệu sau khi được Gemini trả về (được ép kiểu JSON định dạng chuẩn) sẽ được parse và ánh xạ vào các trường tương ứng của bảng Chapters trong cơ sở dữ liệu SQLite, tạo nền tảng vững chắc cho việc tạo sinh nội dung ở Module 2.
+Hình: [CHÈN ẢNH SƠ ĐỒ LUỒNG HOẠT ĐỘNG (FLOWCHART) CỦA MODULE 1 VÀO ĐÂY]
+3.5. Thiết kế chi tiết Module 2: Content & Document Generator
+Module 2 là trái tim của hệ thống, nơi tạo ra giá trị hữu hình trực tiếp cho giảng viên thông qua việc tự động hóa quá trình biên soạn học liệu. Quá trình bắt đầu khi Module 2 truy xuất toàn bộ các "Từ khóa trọng tâm" (Keywords) và "Chuẩn đầu ra" (Objectives) đã được phân tích ở Module 1 từ cơ sở dữ liệu. Dựa trên các tham số này, một bộ Prompt phức tạp đa chiều (Multi-shot Prompting) được tự động lắp ghép. Prompt này không chỉ yêu cầu AI viết bài giảng mà còn đưa ra các ràng buộc nghiêm ngặt về phong cách ngôn ngữ (Academic Tone), định dạng Markdown, và bắt buộc phải phân mảnh nội dung thành các trang Slide logic. AI đóng vai trò như một trợ giảng cao cấp, triển khai từ khóa thành các luận điểm chi tiết, có ví dụ minh họa và giải thích cặn kẽ.
+Khi nhận được nội dung sinh ra từ AI, hệ thống tiến hành kết xuất học liệu ra hai định dạng chuyên nghiệp. Đối với định dạng bài giảng đa phương tiện (PowerPoint), hệ thống sử dụng thư viện `python-pptx` can thiệp trực tiếp vào cấu trúc mã nguồn của file `.pptx`. Thuật toán áp dụng cơ chế định tuyến layout thông minh: nếu phát hiện một slide chứa khối mã nguồn lập trình (Code Block), hệ thống sẽ tự động kích hoạt bố cục 2 cột (Split-Screen Layout). Tính năng này giúp hiển thị đoạn code ở một bên và phần giải thích bằng văn bản ở bên còn lại. Mọi văn bản được chèn vào đều tự động đồng bộ phông chữ Times New Roman và Consolas (cho mã lệnh), đảm bảo tính thẩm mỹ trên template thương hiệu của nhà trường.
+Đối với định dạng Web trực tuyến (HTML E-Learning), nhằm phục vụ kỷ nguyên giáo dục từ xa, hệ thống sử dụng thư viện `markdown` của Python để biên dịch nguyên bản nội dung sang định dạng HTML tĩnh siêu nhẹ. Quá trình kết xuất được tích hợp sẵn các engine giao diện hiện đại gồm TailwindCSS (đảm bảo hiển thị đáp ứng - responsive trên mọi thiết bị di động) và Highlight.js (tự động nhận diện ngôn ngữ lập trình và tô màu cú pháp chuẩn xác). File HTML đầu ra hoàn toàn độc lập, không cần máy chủ phức tạp, giúp giảng viên dễ dàng nhúng vào các hệ thống LMS như Moodle hoặc Canvas của nhà trường.
+Hình: [CHÈN ẢNH SƠ ĐỒ LUỒNG HOẠT ĐỘNG (FLOWCHART) CỦA MODULE 2 VÀO ĐÂY]
+3.6. Thiết kế chi tiết Module 3: Question Generator
+Module 3 được thiết kế để giải quyết một trong những công đoạn tốn kém thời gian nhất của giảng viên: xây dựng ngân hàng câu hỏi đánh giá chất lượng cao (Assessment). Thay vì sinh câu hỏi dựa trên kiến thức chung có sẵn trên mạng, Module 3 sử dụng chiến lược "Context-Grounded Generation" – lấy chính nội dung bài giảng vừa được sinh ra ở Module 2 làm ngữ cảnh bắt buộc (Context) đầu vào. Điều này có ý nghĩa cốt lõi nhằm ngăn chặn hiện tượng "ảo giác" (Hallucination) thường gặp ở các LLM, đảm bảo mọi câu hỏi sinh ra đều bám sát đúng trọng tâm chương trình học và không thách đố sinh viên ngoài vùng kiến thức đã dạy.
+Hệ thống ứng dụng sâu sắc khung nhận thức Bloom (Bloom's Taxonomy) thông qua kỹ thuật Prompt Engineering tinh vi. Prompt được thiết kế để điều khiển mô hình AI phân bổ tỷ lệ sinh câu hỏi tự động trải đều trên 3 cấp độ nhận thức cơ bản: Nhận biết (ghi nhớ, định nghĩa khái niệm), Thông hiểu (giải thích, phân biệt ý nghĩa), và Vận dụng (đưa ra đoạn code hoặc tình huống và yêu cầu dự đoán kết quả). Mỗi câu hỏi sinh ra luôn đi kèm 4 phương án lựa chọn, trong đó có 3 phương án nhiễu (Distractors) được AI tính toán kỹ lưỡng để đánh lừa những sinh viên mắc lỗi sai phổ biến. Đặc biệt, AI phải cung cấp một lời giải thích học thuật cực kỳ chi tiết cho đáp án đúng, đóng vai trò như một tài liệu phản hồi (Feedback) cho sinh viên sau khi thi.
+Bên cạnh tính năng tạo câu hỏi hàng loạt, Module 3 còn được tích hợp một Chatbot Trợ giảng Ảo (AI Tutor) hoạt động dựa trên phương pháp tương tự RAG (Retrieval-Augmented Generation). Người dùng có thể đặt các câu hỏi tương tác, đặc biệt là các câu hỏi rà soát dạng Đúng/Sai (True/False) trực tiếp trên giao diện. Giống như cơ chế sinh câu hỏi, Chatbot bị ép buộc (Prompt Constraint) chỉ được phép trích xuất câu trả lời và lập luận giải thích dựa trên lượng kiến thức có trong văn bản bài giảng. Tính năng này giúp giải đáp tức thời các thắc mắc của người học, tạo ra môi trường học tập hai chiều (Interactive Learning) thay vì chỉ tiếp nhận thụ động, đồng thời giữ vững được tính chuẩn xác học thuật.
+Để giải quyết bài toán giao tiếp hệ thống cho khâu sinh ngân hàng câu hỏi, API của Gemini được cấu hình bắt buộc sử dụng tính năng Structured Outputs thông qua tham số trả về JSON. Việc này giúp loại bỏ hoàn toàn các văn bản thừa rác (như câu chào hỏi của AI), đảm bảo mô hình luôn trả về một mảng JSON thuần túy. Thuật toán Backend sẽ tiến hành giải mã (JSON Parse), chạy qua vòng lặp xác thực tính toàn vẹn dữ liệu trước khi chèn hàng loạt (Bulk Insert) vào bảng Questions trong cơ sở dữ liệu.
+
+Hình: [CHÈN ẢNH SƠ ĐỒ LUỒNG HOẠT ĐỘNG (FLOWCHART) CỦA MODULE 3 VÀO ĐÂY]
+3.7. Thiết kế chi tiết Module 4: Student Analyzer
+Module 4 đóng vai trò là bộ não phân tích chuyên sâu của hệ thống, hiện thực hóa triết lý "giáo dục lấy người học làm trung tâm" thông qua các ứng dụng Khoa học dữ liệu (Data Science). Quá trình bắt đầu bằng việc thu thập toàn diện lịch sử học tập và thi cử của sinh viên từ cơ sở dữ liệu, bao gồm các ma trận đa chiều: điểm số tổng thể, tỷ lệ phần trăm trả lời đúng/sai phân rã theo từng cấp độ Bloom, và tổng thời gian hoàn thành bài kiểm tra. Dữ liệu thô này lập tức được đưa qua thư viện `pandas` để tiến hành làm sạch (Data Cleaning) – loại bỏ các bản ghi nhiễu, điền khuyết các giá trị rỗng, và đặc biệt là chuẩn hóa (MinMaxScaler) các đặc trưng về cùng một không gian vectơ để tránh sự sai lệch khi tính toán khoảng cách.
+Cốt lõi của module là việc triển khai thuật toán phân cụm không giám sát K-Means Clustering từ thư viện máy học `scikit-learn`. Khác với các hệ thống phân loại học lực cứng nhắc (Giỏi, Khá, Trung bình) dựa trên điểm số tĩnh, thuật toán sử dụng độ đo khoảng cách Euclidean trong không gian đa chiều để tự động gom sinh viên thành các cụm (Clusters) có đặc điểm hành vi học tập tương đồng nhau. Ví dụ, thuật toán có thể phát hiện ra "Nhóm học vẹt" (điểm số phần Nhận biết cực cao nhưng Vận dụng lại gần bằng 0), hoặc "Nhóm bất cẩn" (tỷ lệ đúng cao nhưng thời gian làm bài quá nhanh). Kết quả phân cụm được dịch ngược tọa độ trung tâm (Centroids) và trực quan hóa thành các biểu đồ tương tác sinh động trên Dashboard quản trị thông qua thư viện Chart.js.
+Phần đột phá nhất của Module 4 là sự kết hợp giữa Machine Learning và Generative AI để tạo ra khâu Personalization (Cá nhân hóa). Khi các cụm sinh viên đã được định hình với các thông số điểm yếu/điểm mạnh thống kê rõ ràng, hệ thống tự động tổng hợp báo cáo và gửi lên Gemini API. Thông qua Prompt được thiết kế chuyên biệt cho vai trò Cố vấn Học tập, AI suy luận ra các "Khuyến nghị học tập cá nhân hóa" (Personalized Recommendations) mang tính chữa lành và hành động cao (Actionable Advice). Nhờ vậy, sinh viên nhận được một lộ trình ôn tập thiết kế riêng cho bản thân, tạo thành một vòng lặp khép kín hoàn hảo.
+
+Hình: [CHÈN ẢNH SƠ ĐỒ LUỒNG HOẠT ĐỘNG (FLOWCHART) CỦA MODULE 4 VÀO ĐÂY]
+3.8. Danh sách các API Endpoints (Flask Routing)
+Các luồng giao tiếp giữa Frontend và Backend được thiết lập thông qua danh sách các API (RESTful) định tuyến trực tiếp các luồng dữ liệu:
+CHƯƠNG 4. KẾT QUẢ NGHIÊN CỨU VÀ ĐÁNH GIÁ KIỂM THỬ
+4.1. Kết quả thực hiện Module 1: Trích xuất và Phân tích cấu trúc Khóa học
+Sau quá trình triển khai thực tế, hệ thống đã ghi nhận kết quả tích cực trong việc xử lý và bóc tách dữ liệu đề cương. Tính năng nhập liệu đa cấu trúc (nhập trực tiếp văn bản đề cương vào Textarea) hoạt động ổn định, có khả năng dung nạp các văn bản có định dạng phức tạp hoặc bị lỗi ngắt dòng. Nhờ áp dụng cơ chế Biểu thức chính quy (Regex) linh hoạt kết hợp Fallback Mechanism, hệ thống đã tự động nhận diện và bóc tách thành công 100% các khối kiến thức thành các đối tượng độc lập (Phần/Chương) với độ chính xác cao.
+Đặc biệt, quá trình kết nối với LLM Gemini để đúc kết 'Mục tiêu học tập' (Objectives) và 'Từ khóa trọng tâm' (Keywords) cho thấy năng lực tóm tắt ngữ nghĩa vượt trội. Các từ khóa được AI trích xuất có tính cô đọng, bám sát chuyên ngành học thuật và không bị nhiễu bởi các từ nối. Hệ thống cũng đã ghi nhận thành công các dữ liệu này vào cấu trúc cơ sở dữ liệu (Database Schema), chuẩn bị tốt đầu vào cho giai đoạn tạo sinh bài giảng kế tiếp.
+
+=======================================================
+[DÀNH CHO HÌNH ẢNH: HÃY CHỤP ẢNH MÀN HÌNH VÀ DÁN VÀO ĐÂY]
+=======================================================
+
+Hình: Giao diện tạo khóa học mới và dán nội dung đề cương, hệ thống bóc tách thành danh sách các chương.
+4.2. Kết quả thực hiện Module 2: Tạo sinh Bài giảng đa định dạng (PowerPoint & HTML Web)
+Trong giai đoạn tạo sinh học liệu, hệ thống đã chứng minh được sự đột phá về mặt hiệu suất. Chỉ từ những từ khóa cốt lõi (Keywords) mỏng manh, thuật toán Prompt Engineering đa chiều đã ép buộc LLM Gemini sinh ra một lượng nội dung văn bản (Markdown) mang tính học thuật cao, chia slide rõ ràng và có cấu trúc lập luận chặt chẽ. Đáng chú ý, hệ thống xuất sắc vượt qua các bài kiểm thử liên quan đến định dạng xuất (Export Formats) phục vụ E-Learning:
+Thứ nhất, đối với luồng xuất bản PowerPoint (.pptx), thư viện `python-pptx` đã vận hành hoàn hảo cơ chế định tuyến Layout. Tính năng Split-Screen (chia cột song song) tự động nhận dạng các đoạn mã nguồn (Code Blocks), phân bổ mã nguồn ở bên trái với font Consolas và văn bản giải thích ở bên phải với font Times New Roman, mang lại tính trực quan cực cao.
+Thứ hai, luồng xuất bản HTML Web E-Learning đã cho ra đời các trang web tĩnh siêu nhẹ mang giao diện chuẩn sư phạm. Các thẻ Markdown được biên dịch chuẩn xác sang HTML5, tự động nhúng TailwindCSS và Highlight.js (tô màu cú pháp lập trình). Giảng viên có thể ngay lập tức tải về hai định dạng tài nguyên này mà không gặp bất kỳ lỗi font chữ hay sai lệch bố cục nào.
+
+=======================================================
+[DÀNH CHO HÌNH ẢNH: HÃY CHỤP ẢNH MÀN HÌNH VÀ DÁN VÀO ĐÂY]
+=======================================================
+
+Hình: Giao diện Tùy chọn Xuất tài liệu chứa 2 nút tải HTML E-Learning và PPTX.
+
+=======================================================
+[DÀNH CHO HÌNH ẢNH: HÃY CHỤP ẢNH MÀN HÌNH VÀ DÁN VÀO ĐÂY]
+=======================================================
+
+Hình: Ảnh mở file PowerPoint (.pptx) với bố cục 2 cột chứa mã nguồn code đẹp mắt.
+
+=======================================================
+[DÀNH CHO HÌNH ẢNH: HÃY CHỤP ẢNH MÀN HÌNH VÀ DÁN VÀO ĐÂY]
+=======================================================
+
+Hình: Ảnh trang Web bài giảng (.html) cực đẹp có tích hợp tô màu cú pháp đa thiết bị.
+4.3. Kết quả thực hiện Module 3: Sinh tự động Ngân hàng Câu hỏi
+Với Module 3, nghiên cứu đã giải quyết thành công bài toán "Ảo giác" (Hallucination) của Generative AI bằng chiến lược Context-Grounded. Toàn bộ các bộ câu hỏi trắc nghiệm được sinh ra đều bám sát 100% ngữ cảnh bài giảng vừa được khởi tạo ở Module 2, tuyệt đối không vi phạm hoặc vượt quá giới hạn khung chương trình. 
+Quá trình áp dụng Thang đo Bloom (Nhận biết, Thông hiểu, Vận dụng) trong câu lệnh Prompt đã tạo ra độ phân hóa năng lực rất tốt: các câu hỏi có độ khó rải đều, đáp án nhiễu (distractors) được thiết kế khéo léo để bẫy các lỗi sai phổ biến. Thử nghiệm cũng xác nhận tính năng Structured Outputs thông qua cấu hình JSON hoạt động hoàn hảo, toàn bộ 100% phản hồi từ Gemini đều được Backend giải mã (parse) mà không gặp lỗi rác (Parsing Error), tự động Insert số lượng lớn vào Database.
+Bên cạnh đó, việc tích hợp Chatbot Trợ giảng Ảo (AI Tutor) cũng mang lại trải nghiệm người dùng ấn tượng. Chatbot phản hồi tức thời các câu hỏi dạng Đúng/Sai (True/False) từ sinh viên và cung cấp những lập luận học thuật chuẩn xác được trích xuất hoàn toàn từ nội dung tài liệu, tạo nên một vòng lặp tương tác hai chiều thông minh.
+Hình: Giao diện Ngân hàng câu hỏi của một chương, hiển thị danh sách các câu hỏi, đáp án đúng và cấp độ nhận thức.
+4.4. Kết quả thực hiện Module 4: Phân tích học tập và Cá nhân hóa
+Quá trình thử nghiệm phân tích dữ liệu học tập với thư viện `pandas` và `scikit-learn` trên dữ liệu mô phỏng đã đem lại cái nhìn sâu sắc về hành vi sinh viên. Thuật toán phân cụm không giám sát K-Means Clustering, sau khi tính toán khoảng cách Euclidean giữa các không gian đặc trưng đa chiều (điểm số Bloom, tổng điểm, thời gian làm bài), đã gán nhãn thành công và phân tách tập thể sinh viên thành các Cụm (Clusters) có chung đặc tính.
+Đáng chú ý, bảng điều khiển (Dashboard) phân tích ứng dụng Chart.js đã trực quan hóa dữ liệu vô cùng rõ ràng, giúp giảng viên quan sát ngay lập tức sự phân cực học lực của lớp (ví dụ: nhóm học giỏi, nhóm học vẹt). Hệ thống sau đó đã gọi ngược lại Gemini API để thực thi khâu Cá nhân hóa (Personalization). Dựa trên thông số thống kê của từng cụm, AI đã sinh ra được những bộ "Lời khuyên học tập" mang tính chữa lành và định hướng hành động cực kỳ sắc bén (như khuyên sinh viên nên rèn luyện thêm bài tập Vận dụng, hoặc giảm tốc độ làm bài để tránh sai sót). Điều này khẳng định tính đúng đắn của việc ứng dụng Khoa học Dữ liệu kết hợp AI trong mô hình giáo dục thông minh.
+Hình: Dashboard phân tích kết quả học tập, biểu đồ K-Means phân nhóm sinh viên.
+
+=======================================================
+[DÀNH CHO HÌNH ẢNH: HÃY CHỤP ẢNH MÀN HÌNH VÀ DÁN VÀO ĐÂY]
+=======================================================
+
+Hình: Lời khuyên cá nhân hóa hiển thị chi tiết điểm mạnh, điểm yếu cho một sinh viên cụ thể.
+4.5. Đánh giá tính ổn định và xử lý ngoại lệ (Exception Handling)
+Ngoài các Module cốt lõi, yếu tố độ tin cậy và khả năng chịu lỗi (Fault Tolerance) của toàn bộ hệ thống cũng được kiểm chứng chặt chẽ. Ứng dụng đã xử lý triệt để các rủi ro liên quan đến giới hạn gọi hàm (Quota Limit) từ phía Google Gemini API. Khi hệ thống gặp mã lỗi 429 (Too Many Requests) do chạy các thao tác hàng loạt, cơ chế thông báo lỗi giao diện (Flash Messages) sẽ bắt lỗi mượt mà và hiển thị hướng dẫn thân thiện, không để xảy ra tình trạng sập hệ thống (Crash).
+Nghiên cứu cũng đã triển khai thành công tính năng "Thiết lập API Key cá nhân" (Bring Your Own Key). Giảng viên và Quản trị viên có thể tự cung cấp API Key riêng của mình trong phần Cài đặt Hệ thống. Tính năng này giúp giải phóng ứng dụng khỏi giới hạn Quota của một tài khoản miễn phí duy nhất, mở ra khả năng mở rộng (Scalability) để áp dụng vào thực tiễn giảng dạy đa môn học tại Khoa Công nghệ Thông tin một cách bền vững.
+4.6. Kịch bản Kiểm thử Hệ thống (Test Cases)
+Để đảm bảo phần mềm hoạt động chính xác trong môi trường thực tế, hệ thống đã trải qua quá trình kiểm thử (Testing) nghiêm ngặt. Dưới đây là bảng trích xuất 10 kịch bản kiểm thử (Test Cases) quan trọng nhất:
+4.7. Kết quả đánh giá thuật toán Phân cụm (K-Means Clustering)
+Dưới đây là trích xuất kết quả phân nhóm tiêu biểu của thuật toán chứng minh tính hiệu quả của K-Means trên 100 sinh viên:
+Dựa vào bảng phân cụm này, hệ thống tự động sinh ra các Lời khuyên cá nhân hóa trực tiếp trên màn hình Dashboard, giúp giảng viên có căn cứ khoa học để điều chỉnh giáo án (ví dụ: giao thêm bài tập thực hành cho Cụm 2).
+CHƯƠNG 5. KẾT LUẬN VÀ KHUYẾN NGHỊ
+5.1. Kết luận
+Đề tài "Xây dựng Hệ thống Trí tuệ Nhân tạo Thích ứng: Tự động hóa Học liệu, Phân tích Đa chiều và Cá nhân hóa Lộ trình Học tập" đã thành công rực rỡ trong việc chứng minh tính khả thi của việc tích hợp các mô hình ngôn ngữ lớn tiên tiến (LLMs) vào quy trình sư phạm.
+Hệ thống không chỉ dừng lại ở mức ý tưởng nghiên cứu, mà đã được cụ thể hóa thành một phần mềm Ứng dụng Web toàn diện, hoạt động ổn định và đáp ứng hoàn hảo 4 mục tiêu cụ thể đã đề ra. Khả năng tự động bóc tách đề cương, biến ý tưởng thành bài giảng chi tiết, tự động xuất học liệu đa định dạng (HTML Web/PowerPoint), đến việc tạo ngân hàng đề thi chất lượng cao và phân tích hành vi người học đã tạo thành một chu trình khép kín mang tính đột phá.
+Giải pháp này mang lại giá trị thực tiễn to lớn: giúp giảng viên giải phóng hàng trăm giờ lao động tay chân, từ đó nâng cao chất lượng giảng dạy và nghiên cứu; đồng thời, nền tảng phân tích dữ liệu cung cấp công cụ đắc lực để hiện thực hóa triết lý "giáo dục lấy người học làm trung tâm" thông qua các chiến lược cá nhân hóa.
+5.2. Hạn chế của đề tài
+Mặc dù đạt được những thành tựu kỹ thuật đáng kể, hệ thống vẫn còn một số điểm giới hạn trong phiên bản hiện tại:
+Thứ nhất, tính phụ thuộc nền tảng đám mây: Toàn bộ quá trình tạo sinh văn bản phụ thuộc vào đường truyền Internet để gọi API của Google Gemini. Việc sử dụng gói dịch vụ miễn phí (Free Tier) dẫn đến việc hệ thống có thể bị giới hạn tốc độ (Rate Limited) nếu có quá nhiều giảng viên cùng nhấn nút "Tạo bài giảng" tại cùng một thời điểm.
+Thứ hai, dữ liệu phân tích sinh viên: Module 4 sử dụng thuật toán K-Means Clustering hiện đang kiểm thử dựa trên dữ liệu mô phỏng (Simulated Data). Để thuật toán hoạt động chính xác và học hỏi được các mẫu hành vi thật, hệ thống cần được triển khai và thu thập dữ liệu thực tế từ sinh viên trong ít nhất một học kỳ.
+Thứ ba, hệ thống tạo PowerPoint tuy đã tự động hóa việc chèn văn bản và hình ảnh, nhưng việc căn chỉnh tự động đồ họa nâng cao (như vẽ biểu đồ, smart art) vẫn còn giới hạn do thư viện xử lý tài liệu.
+5.3. Khuyến nghị và Hướng phát triển trong tương lai
+Dựa trên những kết quả đạt được và nhận diện hạn chế, nhóm nghiên cứu đề xuất các định hướng phát triển tiếp theo cho hệ thống:
+1. Nâng cấp hạ tầng API và Tự chủ mô hình: Đề xuất nhà trường trang bị các gói dịch vụ API doanh nghiệp hoặc xem xét tích hợp và chạy cục bộ (local hosting) các mô hình mã nguồn mở như Llama 3 (Meta) để tự chủ hoàn toàn về công nghệ và bảo mật thông tin nội bộ.
+2. Tích hợp sâu (Deep Integration) với hệ thống LMS (Moodle): Xây dựng các API Bridge (Cầu nối) để khi giảng viên tạo xong bài giảng và câu hỏi trên hệ thống AI này, chỉ cần một nút bấm là toàn bộ khóa học sẽ được tự động đồng bộ (sync) sang nền tảng E-Learning của trường. Ngược lại, hệ thống LMS sẽ tự động gửi kết quả làm bài trắc nghiệm của sinh viên về cho Module 4 phân tích.
+3. Mở rộng tính năng đánh giá đa chiều: Nghiên cứu ứng dụng LLMs để thực hiện việc chấm bài tự luận (Essay Grading) và chấm mã nguồn lập trình (Code Autograder) dựa trên ngữ nghĩa thay vì chấm từ khóa.
+4. Thử nghiệm thực tế: Triển khai thử nghiệm (Pilot) ứng dụng này tại Khoa Công nghệ Thông tin trong học kỳ tới, tiến hành thu thập ý kiến phản hồi (Feedback) từ các giảng viên trực tiếp sử dụng để tinh chỉnh độ chính xác của Prompt và nâng cấp trải nghiệm người dùng (UX).

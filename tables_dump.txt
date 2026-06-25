@@ -1,0 +1,15 @@
+Table 0: TRƯỜNG ĐẠI HỌC KTCN  LONG AN
+TT CÔNG NGHỆ THÔNG TIN VÀ THƯ VIỆN
+Table 1:                                                                                                   	
+Table 2: Cấp độ Bloom
+Table 3: Tầng kiến trúc
+Table 4: Trường dữ liệu (Column)
+Table 5: Trường dữ liệu (Column)
+Table 6: Trường dữ liệu (Column)
+Table 7: Trường dữ liệu (Column)
+Table 8: Trường dữ liệu (Column)
+Table 9: Trường dữ liệu (Column)
+Table 10: Trường dữ liệu (Column)
+Table 11: Đường dẫn (Endpoint)
+Table 12: Mã TC
+Table 13: Mã SV

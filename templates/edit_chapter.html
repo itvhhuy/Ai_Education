@@ -1,0 +1,472 @@
+{% extends "base.html" %}
+{% block title %}Chỉnh sửa Chương{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-900">Chỉnh sửa Chương {{ local_chapter_number }}: {{ chapter.title }}</h1>
+    <a href="{{ url_for('course_details', course_id=chapter.course_id) }}" class="text-sm text-indigo-600 hover:underline">← Quay lại Chi tiết Khóa học</a>
+
+    <!-- Form chính - Lưu Nội dung VÀ Câu hỏi -->
+    <form method="POST" action="{{ url_for('edit_chapter', chapter_id=chapter.chapter_id) }}" class="space-y-8 mt-6">
+
+        <!-- (MỚI) Phần chỉnh sửa Mục tiêu / Từ khóa -->
+        <div class="bg-white p-6 rounded-lg shadow border">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Thông tin cơ bản</h2>
+            <div class="space-y-4">
+                <div>
+                    <label for="objectives" class="block text-sm font-medium text-gray-700">Mục tiêu học tập</label>
+                    <textarea id="objectives" name="objectives" rows="4" class="form-input w-full whitespace-pre-line">{{ chapter.objectives }}</textarea>
+                </div>
+                <div>
+                    <label for="keywords" class="block text-sm font-medium text-gray-700">Từ khóa (cách nhau bằng dấu phẩy)</label>
+                    <input type="text" id="keywords" name="keywords" value="{{ chapter.keywords }}" class="form-input w-full">
+                </div>
+            </div>
+        </div>
+
+        <!-- Phần chỉnh sửa Nội dung Bài giảng -->
+        <div class="bg-white p-6 rounded-lg shadow border">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Nội dung bài giảng</h2>
+            <textarea name="lecture_content" rows="15" class="form-input w-full whitespace-pre-wrap">{{ chapter.lecture_content or '' }}</textarea>
+        </div>
+
+        <!-- Thanh lưu (MỚI) -->
+        <div class="flex justify-end items-center gap-3 p-4 bg-white rounded-lg shadow sticky bottom-4 border z-10">
+            <a href="{{ url_for('course_details', course_id=chapter.course_id) }}" class="btn-secondary">Hủy</a>
+            <!-- Nút 1: Chỉ Lưu -->
+            <button type="submit" name="action" value="save" class="btn-secondary">Lưu Thay đổi</button>
+            <!-- Nút 2: Lưu và Tạo lại -->
+            <button type="submit" name="action" value="regenerate" class="btn-primary">Lưu & Tạo lại Nội dung (M2)</button>
+        </div>
+
+        <!-- Phần chỉnh sửa Câu hỏi -->
+        <div class="bg-white p-6 rounded-lg shadow border space-y-6">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Ngân hàng câu hỏi</h2>
+
+            {% for q in questions %}
+            <div class="border-t border-gray-200 pt-6">
+
+                <!-- SỬA LỖI: Bỏ <form> lồng nhau, dùng JavaScript cho nút Xóa -->
+                <div class="flex justify-end mb-2">
+                    <button type="button"
+                            onclick="deleteQuestion({{ q.question_id }})"
+                            class="text-red-500 hover:text-red-700 font-medium text-sm">
+                        Xóa câu hỏi này
+                    </button>
+                </div>
+
+                <!-- ID câu hỏi (ẩn) -->
+                <input type="hidden" name="question_id" value="{{ q.question_id }}">
+                <input type="hidden" name="q_type_{{ q.question_id }}" value="{{ q.question_type }}">
+
+                <!-- Nội dung câu hỏi -->
+                <div class="mb-4">
+                    <label for="q_text_{{ q.question_id }}" class="block text-sm font-medium text-gray-700">Nội dung câu hỏi</label>
+                    <textarea id="q_text_{{ q.question_id }}" name="q_text_{{ q.question_id }}" rows="3" class="form-input w-full"
+                    >{{ q.question_text }}</textarea>
+                </div>
+
+                <!-- Chỉ hiển thị options nếu là trắc nghiệm -->
+                {% if q.question_type == 'multiple_choice' %}
+                <!-- Các lựa chọn A, B, C, D -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <!-- SỬA LỖI CSS: Thêm min-w-0 -->
+                    <div class="min-w-0">
+                        <label for="q_optA_{{ q.question_id }}" class="block text-sm font-medium text-gray-700">Lựa chọn A</label>
+                        <input type="text" id="q_optA_{{ q.question_id }}" name="q_optA_{{ q.question_id }}" value="{{ q.options.A or '' }}" class="form-input w-full">
+                    </div>
+                    <!-- SỬA LỖI CSS: Thêm min-w-0 -->
+                    <div class="min-w-0">
+                        <label for="q_optB_{{ q.question_id }}" class="block text-sm font-medium text-gray-700">Lựa chọn B</label>
+                        <input type="text" id="q_optB_{{ q.question_id }}" name="q_optB_{{ q.question_id }}" value="{{ q.options.B or '' }}" class="form-input w-full">
+                    </div>
+                    <!-- SỬA LỖI CSS: Thêm min-w-0 -->
+                    <div class="min-w-0">
+                        <label for="q_optC_{{ q.question_id }}" class="block text-sm font-medium text-gray-700">Lựa chọn C</label>
+                        <input type="text" id="q_optC_{{ q.question_id }}" name="q_optC_{{ q.question_id }}" value="{{ q.options.C or '' }}" class="form-input w-full">
+                    </div>
+                    <!-- SỬA LỖI CSS: Thêm min-w-0 -->
+                    <div class="min-w-0">
+                        <label for="q_optD_{{ q.question_id }}" class="block text-sm font-medium text-gray-700">Lựa chọn D</label>
+                        <input type="text" id="q_optD_{{ q.question_id }}" name="q_optD_{{ q.question_id }}" value="{{ q.options.D or '' }}" class="form-input w-full">
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Đáp án đúng và Cấp độ -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <!-- Chỉ hiển thị đáp án đúng nếu là trắc nghiệm -->
+                    {% if q.question_type == 'multiple_choice' %}
+                    <!-- SỬA LỖI CSS: Thêm min-w-0 -->
+                    <div class="min-w-0">
+                        <label for="q_correct_{{ q.question_id }}" class="block text-sm font-medium text-gray-700">Đáp án đúng</label>
+                        <select id="q_correct_{{ q.question_id }}" name="q_correct_{{ q.question_id }}" class="form-input w-full">
+                            <option value="A" {% if q.correct_answer == 'A' %}selected{% endif %}>A</option>
+                            <option value="B" {% if q.correct_answer == 'B' %}selected{% endif %}>B</option>
+                            <option value="C" {% if q.correct_answer == 'C' %}selected{% endif %}>C</option>
+                            <option value="D" {% if q.correct_answer == 'D' %}selected{% endif %}>D</option>
+                        </select>
+                    </div>
+                    {% else %}
+                    <div class="min-w-0"><!-- Placeholder để giữ layout grid --></div>
+                    {% endif %}
+                     <!-- SỬA LỖI CSS: Thêm min-w-0 -->
+                     <div class="min-w-0">
+                        <label for="q_level_{{ q.question_id }}" class="block text-sm font-medium text-gray-700">Cấp độ</label>
+                        <select id="q_level_{{ q.question_id }}" name="q_level_{{ q.question_id }}" class="form-input w-full">
+                            <option value="Nhận biết" {% if q.level == 'Nhận biết' %}selected{% endif %}>Nhận biết</option>
+                            <option value="Thông hiểu" {% if q.level == 'Thông hiểu' %}selected{% endif %}>Thông hiểu</option>
+                            <option value="Vận dụng" {% if q.level == 'Vận dụng' %}selected{% endif %}>Vận dụng</option>
+                            <option value="Vận dụng cao" {% if q.level == 'Vận dụng cao' %}selected{% endif %}>Vận dụng cao</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Giải thích đáp án (MỚI) -->
+                <div class="mb-4">
+                    <label for="q_explanation_{{ q.question_id }}" class="block text-sm font-medium text-gray-700">Giải thích đáp án</label>
+                    <textarea id="q_explanation_{{ q.question_id }}" name="q_explanation_{{ q.question_id }}" rows="2" class="form-input w-full" placeholder="Giải thích lý do đáp án đúng...">{{ q.explanation or '' }}</textarea>
+                </div>
+
+                <!-- Từ khóa -->
+                <div class="mb-2">
+                    <label for="q_keywords_{{ q.question_id }}" class="block text-sm font-medium text-gray-700">Từ khóa (phân cách bởi dấu phẩy)</label>
+                    <input type="text" id="q_keywords_{{ q.question_id }}" name="q_keywords_{{ q.question_id }}" value="{{ q.keywords_str }}" class="form-input w-full">
+                </div>
+
+            </div> <!-- Đóng div wrapper của câu hỏi -->
+
+          
+            <p class="text-gray-500 italic text-center">Chưa có câu hỏi nào để chỉnh sửa.</p>
+            {% endfor %} <!-- Đóng vòng lặp FOR -->
+
+        </div>
+
+    </form> <!-- Đóng form chính -->
+
+    <hr class="my-12 border-gray-300">
+
+    <!-- CẢI TIẾN: Thiết kế lại phần thêm câu hỏi thành 2 phương pháp: AI và Thủ công -->
+    <div class="mt-12 bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+        <!-- Header với Tabs chuyển đổi phương pháp -->
+        <div class="bg-gray-50 border-b border-gray-100 px-6 py-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+            <div>
+                <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Tạo câu hỏi mới cho Chương
+                </h3>
+                <p class="text-xs text-gray-500 mt-1">Chọn phương pháp thêm câu hỏi tự động bằng AI hoặc điền thủ công</p>
+            </div>
+            
+            <!-- Bộ chọn Tab -->
+            <div class="flex bg-gray-200/60 p-1 rounded-xl w-fit">
+                <button type="button" onclick="switchAddMethod('ai')" id="tab-btn-ai" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-white text-indigo-600 shadow-sm">
+                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    AI Tự Sinh
+                </button>
+                <button type="button" onclick="switchAddMethod('manual')" id="tab-btn-manual" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-gray-600 hover:text-gray-900">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    Thủ Công
+                </button>
+            </div>
+        </div>
+
+        <div class="p-6">
+            <!-- PHƯƠNG PHÁP 1: AI TỰ SINH -->
+            <div id="section-ai-method" class="space-y-6">
+                <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-5 flex flex-col md:flex-row gap-5 items-end">
+                    <div class="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="ai_add_type" class="block text-sm font-semibold text-gray-700">Loại câu hỏi muốn AI tạo</label>
+                            <select id="ai_add_type" class="form-input w-full mt-1.5">
+                                <option value="multiple_choice">Trắc nghiệm (4 lựa chọn)</option>
+                                <option value="essay">Tự luận (Hỏi & đáp án mẫu)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="ai_add_level" class="block text-sm font-semibold text-gray-700">Cấp độ nhận thức (Bloom)</label>
+                            <select id="ai_add_level" class="form-input w-full mt-1.5">
+                                <option value="Nhận biết">Nhận biết</option>
+                                <option value="Thông hiểu">Thông hiểu</option>
+                                <option value="Vận dụng">Vận dụng</option>
+                                <option value="Vận dụng cao">Vận dụng cao</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="button" onclick="submitAddByAI()" id="btn-submit-ai-add" class="btn-primary w-full md:w-auto h-11 px-6 shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Thêm bằng AI
+                    </button>
+                </div>
+
+                <div id="ai-generating-loading" class="hidden flex-col items-center justify-center py-12 space-y-4">
+                    <div class="animate-spin rounded-full h-10 w-10 border-4 border-indigo-500 border-t-transparent"></div>
+                    <p class="text-sm font-semibold text-gray-600 animate-pulse">AI đang phân tích nội dung bài giảng để sinh câu hỏi độc nhất, vui lòng đợi...</p>
+                </div>
+            </div>
+
+            <!-- PHƯƠNG PHÁP 2: THỦ CÔNG -->
+            <div id="section-manual-method" class="hidden space-y-8">
+                <!-- Chọn loại câu hỏi thủ công -->
+                <div class="flex items-center gap-4 border-b border-gray-100 pb-4">
+                    <span class="text-sm font-semibold text-gray-700">Loại câu hỏi:</span>
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input type="radio" name="manual_q_type_toggle" value="mc" checked onchange="switchManualForm(this.value)" class="form-radio text-indigo-600">
+                        <span class="ml-2 text-sm text-gray-700 font-medium">Trắc nghiệm</span>
+                    </label>
+                    <label class="inline-flex items-center cursor-pointer ml-4">
+                        <input type="radio" name="manual_q_type_toggle" value="essay" onchange="switchManualForm(this.value)" class="form-radio text-indigo-600">
+                        <span class="ml-2 text-sm text-gray-700 font-medium">Tự luận</span>
+                    </label>
+                </div>
+
+                <!-- Form Trắc nghiệm thủ công -->
+                <form id="form-manual-mc" method="POST" action="{{ url_for('add_question', chapter_id=chapter.chapter_id) }}" class="space-y-6">
+                    <input type="hidden" name="question_type" value="multiple_choice">
+
+                    <div class="mb-4">
+                        <label for="mc_question_text" class="block text-sm font-medium text-gray-700">Nội dung câu hỏi</label>
+                        <textarea id="mc_question_text" name="question_text" rows="3" class="form-input w-full mt-1.5" required></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div class="min-w-0">
+                            <label for="mc_option_A" class="block text-sm font-medium text-gray-700">Lựa chọn A</label>
+                            <input type="text" id="mc_option_A" name="option_A" class="form-input w-full mt-1.5" required>
+                        </div>
+                        <div class="min-w-0">
+                            <label for="mc_option_B" class="block text-sm font-medium text-gray-700">Lựa chọn B</label>
+                            <input type="text" id="mc_option_B" name="option_B" class="form-input w-full mt-1.5" required>
+                        </div>
+                        <div class="min-w-0">
+                            <label for="mc_option_C" class="block text-sm font-medium text-gray-700">Lựa chọn C</label>
+                            <input type="text" id="mc_option_C" name="option_C" class="form-input w-full mt-1.5" required>
+                        </div>
+                        <div class="min-w-0">
+                            <label for="mc_option_D" class="block text-sm font-medium text-gray-700">Lựa chọn D</label>
+                            <input type="text" id="mc_option_D" name="option_D" class="form-input w-full mt-1.5" required>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div class="min-w-0">
+                            <label for="mc_correct_answer" class="block text-sm font-medium text-gray-700">Đáp án đúng</label>
+                            <select id="mc_correct_answer" name="correct_answer" class="form-input w-full mt-1.5" required>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                        <div class="min-w-0">
+                            <label for="mc_level" class="block text-sm font-medium text-gray-700">Cấp độ</label>
+                            <select id="mc_level" name="level" class="form-input w-full mt-1.5" required>
+                                <option value="Nhận biết">Nhận biết</option>
+                                <option value="Thông hiểu">Thông hiểu</option>
+                                <option value="Vận dụng">Vận dụng</option>
+                                <option value="Vận dụng cao">Vận dụng cao</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="mc_explanation" class="block text-sm font-medium text-gray-700">Giải thích đáp án</label>
+                        <textarea id="mc_explanation" name="explanation" rows="2" class="form-input w-full mt-1.5" placeholder="Giải thích lý do đáp án đúng..."></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="mc_keywords" class="block text-sm font-medium text-gray-700">Từ khóa (phân cách bởi dấu phẩy)</label>
+                        <input type="text" id="mc_keywords" name="keywords" class="form-input w-full mt-1.5">
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn-primary">Thêm câu hỏi trắc nghiệm</button>
+                    </div>
+                </form>
+
+                <!-- Form Tự luận thủ công -->
+                <form id="form-manual-essay" method="POST" action="{{ url_for('add_question', chapter_id=chapter.chapter_id) }}" class="space-y-6 hidden">
+                    <input type="hidden" name="question_type" value="essay">
+
+                    <div class="mb-4">
+                        <label for="essay_question_text" class="block text-sm font-medium text-gray-700">Nội dung câu hỏi (Đề bài)</label>
+                        <textarea id="essay_question_text" name="question_text" rows="3" class="form-input w-full mt-1.5" required></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                         <div class="min-w-0">
+                            <label for="essay_level" class="block text-sm font-medium text-gray-700">Cấp độ</label>
+                            <select id="essay_level" name="level" class="form-input w-full mt-1.5" required>
+                                <option value="Nhận biết">Nhận biết</option>
+                                <option value="Thông hiểu">Thông hiểu</option>
+                                <option value="Vận dụng">Vận dụng</option>
+                                <option value="Vận dụng cao">Vận dụng cao</option>
+                            </select>
+                        </div>
+                        <div class="min-w-0">
+                            <label for="essay_keywords" class="block text-sm font-medium text-gray-700">Từ khóa (phân cách bởi dấu phẩy)</label>
+                            <input type="text" id="essay_keywords" name="keywords" class="form-input w-full mt-1.5">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="essay_explanation" class="block text-sm font-medium text-gray-700">Hướng dẫn chấm / Đáp án mẫu</label>
+                        <textarea id="essay_explanation" name="explanation" rows="2" class="form-input w-full mt-1.5" placeholder="Nhập đáp án mẫu hoặc tiêu chí chấm điểm..."></textarea>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn-primary">Thêm câu hỏi tự luận</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div> <!-- Đóng div max-w-4xl -->
+
+<!-- Spacer để tránh che khuất nội dung bởi thanh stats nổi -->
+<div class="h-28"></div>
+
+<!-- (MỚI) Thanh thống kê câu hỏi nổi ở góc dưới màn hình, bám sát khi cuộn -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[95%] max-w-4xl z-50 bg-slate-900/95 text-white backdrop-blur-md border border-slate-800 rounded-2xl shadow-2xl px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4 transition-all duration-300 hover:border-slate-700">
+    <div class="flex items-center gap-2.5">
+        <div class="p-2 bg-indigo-600 rounded-xl">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm tracking-wide">THỐNG KÊ CẤP ĐỘ BLOOM</h4>
+            <p class="text-[10px] text-slate-400">Phân phối câu hỏi của chương học hiện tại</p>
+        </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+        <!-- Tổng số -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700">
+            <span class="text-slate-400">Tổng câu:</span>
+            <span class="font-bold text-slate-100">{{ stats.total }}</span>
+        </div>
+        
+        <!-- Nhận biết -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+            <span>Nhận biết:</span>
+            <span class="font-bold text-white">{{ stats.nhan_biet }}</span>
+        </div>
+        
+        <!-- Thông hiểu -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-green-500/10 border border-green-500/20 text-green-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+            <span>Thông hiểu:</span>
+            <span class="font-bold text-white">{{ stats.thong_hieu }}</span>
+        </div>
+        
+        <!-- Vận dụng -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span>Vận dụng:</span>
+            <span class="font-bold text-white">{{ stats.van_dung }}</span>
+        </div>
+        
+        <!-- Vận dụng cao -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+            <span>Vận dụng cao:</span>
+            <span class="font-bold text-white">{{ stats.van_dung_cao }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- (MỚI) Thêm JavaScript để xử lý Xóa và chuyển đổi Tabs phương pháp thêm câu hỏi -->
+<script>
+    async function deleteQuestion(questionId) {
+        if (!confirm('Bạn có chắc chắn muốn xóa câu hỏi này?')) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`/delete_question/${questionId}`, {
+                method: 'POST'
+            });
+
+            if (response.ok) {
+                window.location.reload();
+            } else {
+                alert('Lỗi khi xóa câu hỏi. Vui lòng thử lại.');
+            }
+        } catch (e) {
+            alert('Lỗi kết nối: ' + e.message);
+        }
+    }
+
+    function switchAddMethod(method) {
+        const aiBtn = document.getElementById('tab-btn-ai');
+        const manualBtn = document.getElementById('tab-btn-manual');
+        const aiSec = document.getElementById('section-ai-method');
+        const manualSec = document.getElementById('section-manual-method');
+        
+        if (method === 'ai') {
+            aiBtn.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-white text-indigo-600 shadow-sm";
+            manualBtn.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-gray-600 hover:text-gray-900";
+            aiSec.classList.remove('hidden');
+            manualSec.classList.add('hidden');
+        } else {
+            manualBtn.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 bg-white text-indigo-600 shadow-sm";
+            aiBtn.className = "px-4 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 text-gray-600 hover:text-gray-900";
+            manualSec.classList.remove('hidden');
+            aiSec.classList.add('hidden');
+        }
+    }
+
+    function switchManualForm(type) {
+        const mcForm = document.getElementById('form-manual-mc');
+        const essayForm = document.getElementById('form-manual-essay');
+        if (type === 'mc') {
+            mcForm.classList.remove('hidden');
+            essayForm.classList.add('hidden');
+        } else {
+            essayForm.classList.remove('hidden');
+            mcForm.classList.add('hidden');
+        }
+    }
+
+    async function submitAddByAI() {
+        const type = document.getElementById('ai_add_type').value;
+        const level = document.getElementById('ai_add_level').value;
+        const chapterId = {{ chapter.chapter_id }};
+        
+        const btnSubmit = document.getElementById('btn-submit-ai-add');
+        const loadingSec = document.getElementById('ai-generating-loading');
+        
+        // Vô hiệu hóa nút bấm và hiển thị loading spinner
+        btnSubmit.disabled = true;
+        loadingSec.classList.remove('hidden');
+        
+        try {
+            const response = await fetch(`/api/generate_single_question/${chapterId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    question_type: type,
+                    level: level,
+                    save_to_db: true // Lưu trực tiếp vào CSDL
+                })
+            });
+            
+            const data = await response.json();
+            if (data.success) {
+                // Tải lại trang để giáo viên xem và chỉnh sửa câu hỏi mới tạo
+                window.location.reload();
+            } else {
+                alert('Lỗi khi sinh câu hỏi: ' + data.error);
+            }
+        } catch (e) {
+            alert('Lỗi kết nối máy chủ: ' + e.message);
+        } finally {
+            btnSubmit.disabled = false;
+            loadingSec.classList.add('hidden');
+        }
+    }
+</script>
+{% endblock %}
+

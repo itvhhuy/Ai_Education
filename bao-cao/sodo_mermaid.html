@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sơ đồ Luồng hoạt động (Flowcharts)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'default',
+            themeVariables: {
+                fontFamily: '"Times New Roman", Times, serif'
+            }
+        });
+    </script>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #f4f7f6;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .diagram-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 40px;
+            width: 80%;
+            max-width: 800px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="diagram-container">
+        <h2>Module 1: Phân tích Đề cương (Syllabus Parser)</h2>
+        <div class="mermaid">
+graph TD
+    A[Văn bản Đề cương <br/>Syllabus Input] --> B[Tiền xử lý & Xóa ký tự rác]
+    B --> C{Quét Regex tìm<br/>Chương/Phần}
+    C -->|Tìm thấy| D[Phân tách thành các<br/>Chương riêng biệt]
+    D --> E[Lấy mô tả của từng chương]
+    E --> F[Gửi Prompt tới Gemini API]
+    F --> G[Nhận JSON: Trích xuất<br/>Objectives & Keywords]
+    G --> H[(Lưu vào CSDL:<br/>Bảng Chapters)]
+    style A fill:#e1f5fe,stroke:#0288d1
+    style F fill:#fff3e0,stroke:#f57c00
+    style H fill:#e8f5e9,stroke:#388e3c
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <h2>Module 2: Tạo sinh Học liệu (Content & Document Generator)</h2>
+        <div class="mermaid">
+graph TD
+    A[(Đọc Objectives & Keywords<br/>từ Database)] --> B[Tạo Prompt sinh bài giảng<br/>định dạng Markdown]
+    B --> C[Gọi Gemini 2.5 Flash API]
+    C --> D[Bài giảng định dạng Markdown]
+    D --> E{Phân nhánh Định dạng Xuất}
+    E -->|HTML E-Learning| F[Dịch Markdown sang HTML]
+    F --> G[Nhúng TailwindCSS<br/>& Highlight.js]
+    G --> H[Tải về file .html]
+    E -->|PowerPoint| I[Phân tách Slide thông minh]
+    I --> J{Chứa mã nguồn code?}
+    J -->|Có| K[Định dạng Split-Screen<br/>2 Cột Song song]
+    J -->|Không| L[Định dạng Slide chuẩn]
+    K --> M[Ghi văn bản & code<br/>vào file template.pptx]
+    L --> M
+    M --> N[Tải về file .pptx]
+    
+    style C fill:#fff3e0,stroke:#f57c00
+    style H fill:#ede7f6,stroke:#5e35b1
+    style N fill:#ffebee,stroke:#d32f2f
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <h2>Module 3: Tạo sinh Câu hỏi & Chatbot (Question Generator & AI Tutor)</h2>
+        <div class="mermaid">
+graph TD
+    A[(Lấy Bài giảng làm<br/>Ngữ cảnh Context)] --> B{Lựa chọn Tính năng}
+    
+    B -->|1. Sinh Ngân hàng Câu hỏi| C[Thiết lập Prompt theo<br/>Thang đo Bloom]
+    C --> D[Cấu hình API trả về JSON]
+    D --> E[Gọi Gemini 2.5 Flash API]
+    E --> F[Nhận dữ liệu JSON<br/>Câu hỏi & Giải thích]
+    F --> G{Kiểm tra JSON}
+    G -->|Hợp lệ| H[(Lưu vào CSDL Questions)]
+    
+    B -->|2. Chatbot AI Tutor| I[Nhận câu hỏi Đúng/Sai<br/>từ Người dùng]
+    I --> J[Gắn Context Bài giảng<br/>vào System Prompt]
+    J --> K[Gọi Gemini 2.5 Flash API]
+    K --> L[Trả về kết quả Đúng/Sai<br/>kèm giải thích tức thời]
+    
+    style E fill:#fff3e0,stroke:#f57c00
+    style K fill:#fff3e0,stroke:#f57c00
+    style H fill:#e8f5e9,stroke:#388e3c
+    style L fill:#e1f5fe,stroke:#0288d1
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <h2>Module 4: Phân tích Học tập (Student Analyzer & Personalization)</h2>
+        <div class="mermaid">
+graph TD
+    A[(Truy xuất Dữ liệu Sinh viên<br/>& Lịch sử thi)] --> B[Tiền xử lý Dữ liệu<br/>bằng thư viện Pandas]
+    B --> C[Tính toán Tỷ lệ đúng<br/>theo từng cấp độ Bloom]
+    C --> D[Chạy Thuật toán K-Means<br/>bằng Scikit-learn]
+    D --> E[Gán nhãn Cụm năng lực<br/>cho từng sinh viên]
+    E --> F[Vẽ biểu đồ Chart.js<br/>lên Dashboard Analytics]
+    E --> G[Tổng hợp thống kê Cụm]
+    G --> H[Gọi Gemini API sinh<br/>Khuyến nghị Cá nhân hóa]
+    H --> I[Hiển thị Lời khuyên học tập<br/>cho Sinh viên]
+    
+    style D fill:#e3f2fd,stroke:#1565c0
+    style H fill:#fff3e0,stroke:#f57c00
+    style I fill:#f3e5f5,stroke:#7b1fa2
+        </div>
+    </div>
+
+</body>
+</html>

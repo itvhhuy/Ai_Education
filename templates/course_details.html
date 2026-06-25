@@ -1,0 +1,404 @@
+{% extends "base.html" %}
+{% block title %}Chi tiết Khóa học{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-8 flex-wrap gap-4">
+    <div>
+        <h1 class="text-3xl font-bold text-gray-900">{{ course.course_name }}</h1>
+        <a href="{{ url_for('dashboard') }}" class="text-sm text-indigo-600 hover:underline">← Quay lại Bảng điều khiển</a>
+    </div>
+    
+    <div class="flex gap-2 flex-wrap items-center">
+        <!-- (MỚI) Nút chỉnh sửa cấu trúc -->
+        <a href="{{ url_for('review_structure', course_id=course.course_id) }}" class="btn-secondary">Chỉnh sửa Cấu trúc</a>
+        
+        <a href="{{ url_for('analyze_course', course_id=course.course_id) }}" class="btn-primary">Chạy Phân tích (M4)</a>
+        
+        <a href="{{ url_for('delete_course', course_id=course.course_id) }}" 
+           onclick="return confirm('Bạn có chắc chắn muốn xóa khóa học này cùng toàn bộ chương và câu hỏi liên quan? Hành động này không thể hoàn tác.');"
+           class="inline-flex justify-center items-center py-2.5 px-5 border border-transparent shadow-sm text-sm font-semibold rounded-xl text-white bg-gradient-to-tr from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-rose-500 transition-all hover:shadow-md hover:shadow-rose-100 active:scale-95">
+            Xóa Khóa học
+        </a>
+    </div>
+</div>
+
+<!-- Cấu hình Gemini API Key cá nhân -->
+<div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+        <span class="p-2 bg-indigo-100 text-indigo-700 rounded-xl">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+        </span>
+        <div>
+            <h4 class="font-bold text-indigo-900 text-sm">Cấu hình Gemini API Key cá nhân</h4>
+            <p class="text-xs text-indigo-600">Sử dụng API Key riêng của bạn để tự động tạo nội dung & câu hỏi ôn tập (không bắt buộc).</p>
+        </div>
+    </div>
+    <div class="flex items-center gap-2 w-full sm:w-auto">
+        <input type="password" id="custom-api-key" placeholder="Dán API Key Gemini tại đây..." value="{{ session.get('custom_gemini_api_key', '') }}" class="flex-1 sm:w-64 border border-indigo-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500">
+        <button onclick="saveApiKey()" class="px-4 py-2 bg-indigo-600 text-white font-semibold rounded-xl text-sm hover:bg-indigo-700 transition-colors shadow-sm">
+            Lưu
+        </button>
+    </div>
+</div>
+
+<div class="space-y-8">
+    <h2 class="text-2xl font-semibold text-gray-800 border-b pb-2">Nội dung các chương</h2>
+    
+    {% for part_name, part_chapters in grouped_chapters %}
+        {% if part_name %}
+            <div class="pt-6 pb-3 border-b-2 border-indigo-600 mb-6 mt-8">
+                <h2 class="text-2xl font-black text-indigo-900 tracking-tight flex items-center gap-2">
+                    <span class="w-3 h-6 bg-indigo-600 rounded-sm"></span>
+                    {{ part_name }}
+                </h2>
+            </div>
+        {% else %}
+            {% if grouped_chapters|length > 1 %}
+            <div class="pt-6 pb-3 border-b-2 border-gray-400 mb-6 mt-8">
+                <h2 class="text-2xl font-black text-gray-700 tracking-tight flex items-center gap-2">
+                    <span class="w-3 h-6 bg-gray-500 rounded-sm"></span>
+                    Chương chung / Chưa phân phần
+                </h2>
+            </div>
+            {% endif %}
+        {% endif %}
+        
+        <div class="space-y-6">
+            {% for chapter in part_chapters %}
+            <div class="bg-white shadow overflow-hidden sm:rounded-lg" id="chapter-{{ chapter.chapter_id }}">
+                
+                <!-- Header của chương -->
+                <div class="px-4 py-4 sm:px-6 bg-gray-50 flex justify-between items-center flex-wrap gap-4">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900">
+                        {% if chapter.title.lower().startswith('chương') or chapter.title.lower().startswith('chuong') or chapter.title.lower().startswith('bài') or chapter.title.lower().startswith('bai') %}
+                            {{ chapter.title }}
+                        {% else %}
+                            Chương {{ loop.index }}: {{ chapter.title }}
+                        {% endif %}
+                    </h3>
+                    <div class="flex gap-2 flex-wrap">
+                        <!-- Nút 1: Chỉnh sửa Nội dung/Câu hỏi -->
+                        <a href="{{ url_for('edit_chapter', chapter_id=chapter.chapter_id) }}" 
+                           class="btn-secondary text-sm">Chỉnh sửa (Nội dung/Câu hỏi)</a>
+                           
+                        <!-- Nút 2: Xuất Tài liệu -->
+                        <button onclick="openExportModal({{ chapter.chapter_id }}, '{{ chapter.title|escape }}')" 
+                                class="btn-secondary text-sm">Xuất Tài liệu (Web/PPTX)</button>
+        
+                        <!-- Nút 3: Thi thử -->
+                        {% if chapter.questions %}
+                        <a href="{{ url_for('practice_test', chapter_id=chapter.chapter_id) }}" 
+                           class="btn-primary text-sm">Thi thử</a>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Phần Mục tiêu & Từ khóa -->
+                <div class="border-t border-gray-200 px-4 py-5 sm:p-6">
+                    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-3">
+                        <div class="sm:col-span-3">
+                            <dt class="text-sm font-medium text-gray-500">Mục tiêu học tập</dt>
+                            <dd class="mt-1 text-sm text-gray-900 whitespace-pre-line">{{ chapter.objectives or '(Chưa có)' }}</dd>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <dt class="text-sm font-medium text-gray-500">Đề mục / Nội dung giảng dạy chi tiết</dt>
+                            <dd class="mt-1 text-sm text-gray-900 whitespace-pre-line">{{ chapter.subtopics or '(Chưa có)' }}</dd>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <dt class="text-sm font-medium text-gray-500">Từ khóa chính</dt>
+                            <dd class="mt-1 text-sm text-gray-900">{{ chapter.keywords or '(Chưa có)' }}</dd>
+                        </div>
+                    </dl>
+                </div>
+        
+                <!-- Phần Nội dung bài giảng -->
+                <div class="border-t border-gray-200 px-4 py-5 sm:p-6">
+                    <h4 class="font-semibold text-gray-700 mb-2">Nội dung bài giảng:</h4>
+                    
+                    {% if chapter.lecture_content %}
+                        <div class="prose max-w-none text-gray-600 whitespace-pre-wrap bg-gray-50 p-4 rounded-md">
+                            {{ chapter.lecture_content }}
+                        </div>
+                    {% else %}
+                        <div class="text-center p-4 bg-gray-50 rounded-md">
+                            <p class="text-gray-500">Chưa có nội dung bài giảng.</p>
+                            <button onclick="generateContent({{ chapter.chapter_id }})" 
+                                    class="btn-primary mt-2" 
+                                    id="btn-gen-content-{{ chapter.chapter_id }}">
+                                Tạo Nội dung (M2)
+                            </button>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Phần Ngân hàng câu hỏi -->
+                <div class="border-t border-gray-200 px-4 py-5 sm:p-6">
+                    <h4 class="font-semibold text-gray-700 mb-4">Ngân hàng câu hỏi:</h4>
+                    
+                    {% if chapter.questions %}
+                        <ul class="space-y-4">
+                            {% for q in chapter.questions %}
+                            <li class="bg-gray-50 p-4 rounded-md border border-gray-200">
+                                <p class="font-medium text-gray-800">{{ loop.index }}. {{ q.question_text }}</p>
+                                <span class_="{{ 'bg-blue-100 text-blue-800' if q.level == 'Nhận biết' else 'bg-yellow-100 text-yellow-800' }} text-xs font-medium mr-2 px-2.5 py-0.5 rounded">
+                                    {{ q.level }}
+                                </span>
+                                <span class_="{{ 'bg-green-100 text-green-800' if q.question_type == 'multiple_choice' else 'bg-purple-100 text-purple-800' }} text-xs font-medium mr-2 px-2.5 py-0.5 rounded">
+                                    {{ 'Trắc nghiệm' if q.question_type == 'multiple_choice' else 'Tự luận' }}
+                                </span>
+                                
+                                {% if q.question_type == 'multiple_choice' %}
+                                <ul class="mt-2 space-y-1 list-disc list-inside text-sm text-gray-600">
+                                    {% for key, value in q.options.items() %}
+                                        <li class="{{ 'font-bold text-green-700' if key == q.correct_answer else '' }}">
+                                            {{ key }}: {{ value }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div class="text-center p-4 bg-gray-50 rounded-md">
+                            <p class="text-gray-500 mb-3">Chưa có câu hỏi nào.</p>
+                            {% if chapter.lecture_content %}
+                                <div class="flex items-center justify-center gap-3 mb-2 flex-wrap">
+                                    <div class="flex items-center gap-2">
+                                        <label for="num_q_{{ chapter.chapter_id }}" class="text-sm text-gray-600 font-medium">Số câu hỏi cần tạo:</label>
+                                        <input type="number" id="num_q_{{ chapter.chapter_id }}" value="5" min="1" max="20" class="w-16 px-2 py-1 border border-gray-300 rounded-md text-center focus:outline-none focus:border-indigo-500 text-sm">
+                                    </div>
+                                    <button onclick="generateQuestions({{ chapter.chapter_id }})" 
+                                            class="btn-primary" 
+                                            id="btn-gen-q-{{ chapter.chapter_id }}">
+                                        Tạo Câu hỏi (M3)
+                                    </button>
+                                </div>
+                            {% else %}
+                                <p class="text-sm text-gray-400 mt-2">(Vui lòng tạo nội dung bài giảng trước)</p>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-gray-500 py-10">Khóa học này chưa có chương nào được xử lý.</p>
+    {% endfor %}
+</div>
+
+<script>
+async function saveApiKey() {
+    const keyInput = document.getElementById('custom-api-key');
+    const key = keyInput.value.trim();
+    try {
+        const response = await fetch('/api/save_api_key', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ api_key: key })
+        });
+        if (response.ok) {
+            alert('Đã lưu API Key thành công!');
+        } else {
+            alert('Lỗi khi lưu API Key.');
+        }
+    } catch (e) {
+        alert('Lỗi kết nối: ' + e.message);
+    }
+}
+
+async function generateContent(chapterId) {
+    const btn = document.getElementById(`btn-gen-content-${chapterId}`);
+    btn.textContent = 'Đang tạo...';
+    btn.disabled = true;
+    try {
+        const response = await fetch(`/generate_content/${chapterId}`, { method: 'POST' });
+        if (response.ok) {
+            location.reload();
+        } else {
+            alert('Lỗi khi tạo nội dung. Vui lòng xem log.');
+            btn.textContent = 'Tạo Nội dung (M2)';
+            btn.disabled = false;
+        }
+    } catch (e) {
+        alert('Lỗi kết nối: ' + e.message);
+        btn.textContent = 'Tạo Nội dung (M2)';
+        btn.disabled = false;
+    }
+}
+
+async function generateQuestions(chapterId) {
+    const numQInput = document.getElementById(`num_q_${chapterId}`);
+    const numQ = numQInput ? numQInput.value : 5;
+    const btn = document.getElementById(`btn-gen-q-${chapterId}`);
+    btn.textContent = 'Đang tạo...';
+    btn.disabled = true;
+    try {
+        const response = await fetch(`/generate_questions/${chapterId}?num_questions=${numQ}`, { method: 'POST' });
+        if (response.ok) {
+            location.reload();
+        } else {
+            const data = await response.json();
+            alert('Lỗi khi tạo câu hỏi: ' + (data.error || 'Vui lòng xem log.'));
+            btn.textContent = 'Tạo Câu hỏi (M3)';
+            btn.disabled = false;
+        }
+    } catch (e) {
+        alert('Lỗi kết nối: ' + e.message);
+        btn.textContent = 'Tạo Câu hỏi (M3)';
+        btn.disabled = false;
+    }
+}
+
+let activeChapterId = null;
+
+function openExportModal(chapterId, chapterTitle) {
+    activeChapterId = chapterId;
+    const modal = document.getElementById('exportModal');
+    const subtitle = document.getElementById('export-modal-subtitle');
+    subtitle.textContent = `Chương: ${chapterTitle}`;
+    
+    // Reset views
+    document.getElementById('export-options-container').classList.remove('hidden');
+    document.getElementById('export-loading-container').classList.add('hidden');
+    document.getElementById('export-modal-footer').classList.remove('hidden');
+    
+    modal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+}
+
+function startExportDownload(type) {
+    if (!activeChapterId) return;
+    
+    // Show loading spinner
+    document.getElementById('export-options-container').classList.add('hidden');
+    document.getElementById('export-loading-container').classList.remove('hidden');
+    document.getElementById('export-modal-footer').classList.add('hidden');
+    
+    if (type === 'html') {
+        window.location.href = `/generate_html/${activeChapterId}`;
+    } else {
+        window.location.href = `/generate_ppt/${activeChapterId}?mode=full`;
+    }
+    
+    // Automatically close the modal after 5 seconds
+    setTimeout(() => {
+        closeExportModal();
+    }, 5000);
+}
+
+function closeExportModal() {
+    const modal = document.getElementById('exportModal');
+    modal.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+}
+</script>
+
+<!-- CSS & HTML for Premium PPTX Export Modal -->
+<style>
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-slide-up {
+    animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+</style>
+
+<div id="exportModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 transition-opacity bg-slate-900/60 backdrop-blur-sm" onclick="closeExportModal()"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+        
+        <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-xl sm:w-full border border-gray-100 animate-slide-up">
+            <div class="px-6 py-5 bg-slate-50 border-b border-gray-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800">Tùy chọn Xuất Tài liệu</h3>
+                        <p class="text-xs text-slate-500 mt-0.5" id="export-modal-subtitle">Lựa chọn định dạng tải về</p>
+                    </div>
+                </div>
+                <button type="button" class="text-slate-400 hover:text-slate-600 transition-colors" onclick="closeExportModal()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Khung chứa các lựa chọn xuất -->
+            <div id="export-options-container" class="p-6 space-y-4">
+                <!-- Chế độ 1: Web HTML -->
+                <a href="javascript:void(0)" onclick="startExportDownload('html')" class="group block p-4 border border-gray-200 hover:border-blue-500 hover:bg-blue-50/20 rounded-xl transition-all duration-200 text-left">
+                    <div class="flex items-start gap-4">
+                        <div class="p-2.5 bg-blue-50 group-hover:bg-blue-100 text-blue-600 rounded-lg transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                            </svg>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-sm text-slate-800 group-hover:text-blue-700 transition-colors">Xuất định dạng Web (HTML)</span>
+                                <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-[9px] font-bold rounded-full">E-Learning</span>
+                            </div>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Xuất ra một file HTML độc lập chứa đầy đủ nội dung bài giảng, tối ưu cho việc đọc trên điện thoại hoặc nhúng vào các hệ thống như Moodle, Canvas.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Chế độ 2: PowerPoint Đầy đủ -->
+                <a href="javascript:void(0)" onclick="startExportDownload('pptx')" class="group block p-4 border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50/20 rounded-xl transition-all duration-200 text-left">
+                    <div class="flex items-start gap-4">
+                        <div class="p-2.5 bg-emerald-50 group-hover:bg-emerald-100 text-emerald-600 rounded-lg transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-sm text-slate-800 group-hover:text-emerald-700 transition-colors">Xuất file PowerPoint (PPTX)</span>
+                                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-[9px] font-bold rounded-full">Nội dung gốc</span>
+                            </div>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Tạo một bản trình chiếu PowerPoint đầy đủ để giảng dạy trên lớp, tích hợp code và bảng biểu.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Khung trạng thái Loading -->
+            <div id="export-loading-container" class="hidden p-8 text-center space-y-4">
+                <div class="inline-block w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                <p class="text-base font-semibold text-slate-800">Đang chuẩn bị file...</p>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Hệ thống đang định dạng dữ liệu.<br>
+                    <strong>Tệp sẽ tự động tải xuống. Vui lòng không đóng trang này!</strong>
+                </p>
+            </div>
+            
+            <div id="export-modal-footer" class="px-6 py-4 bg-slate-50 border-t border-gray-100 flex justify-end">
+                <button type="button" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-gray-300 rounded-lg hover:bg-slate-50 transition-colors" onclick="closeExportModal()">
+                    Hủy bỏ
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

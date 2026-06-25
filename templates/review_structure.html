@@ -1,0 +1,463 @@
+{% extends "base.html" %}
+{% block title %}Soát xét Cấu trúc{% endblock %}
+
+{% block content %}
+<!-- Tải thư viện SortableJS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+
+<!-- Định nghĩa macro hiển thị từng chương học -->
+{% macro render_chapter_item(chapter, index=1) %}
+<li class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-200" data-id="{{ chapter.chapter_id }}">
+    <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+            <!-- Nút kéo thả -->
+            <svg class="w-6 h-6 text-gray-400 cursor-move handle hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            <h3 class="text-base font-bold text-gray-800">
+                Chương <span class="chapter-number">{{ index }}</span>
+            </h3>
+        </div>
+        <!-- Nút Xóa chương -->
+        <button type="button" onclick="deleteChapter(this, {{ chapter.chapter_id }})" class="text-red-500 hover:text-red-700 font-semibold text-sm transition-colors">Xóa chương</button>
+    </div>
+
+    <!-- Các input ẩn lưu ID và phần liên kết -->
+    <input type="hidden" name="chapter_id" value="{{ chapter.chapter_id }}">
+    <input type="hidden" name="part_name_{{ chapter.chapter_id }}" class="chapter-part-name-input" value="{{ chapter.part_name or '' }}">
+    
+    <div class="space-y-4">
+        <!-- Tiêu đề chương -->
+        <div>
+            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Tiêu đề chương</label>
+            <input type="text" name="title_{{ chapter.chapter_id }}" value="{{ chapter.title }}" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all">
+        </div>
+        
+        <!-- Mục tiêu và Từ khóa -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative">
+            <!-- Nút AI sinh tự động -->
+            <div class="absolute -top-7 right-0">
+                <button type="button" onclick="generateAIForChapter(this)" class="inline-flex items-center gap-1 text-xs font-bold bg-gradient-to-r from-purple-500 to-indigo-500 text-white px-2 py-1 rounded shadow-sm hover:from-purple-600 hover:to-indigo-600 transition-all focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed">
+                    ✨ Tạo tự động bằng AI
+                </button>
+            </div>
+            
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Mục tiêu học tập</label>
+                <textarea name="objectives_{{ chapter.chapter_id }}" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all whitespace-pre-line">{{ chapter.objectives or '' }}</textarea>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Từ khóa (phân cách bằng dấu phẩy)</label>
+                <input type="text" name="keywords_{{ chapter.chapter_id }}" value="{{ chapter.keywords or '' }}" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all">
+            </div>
+        </div>
+
+        <!-- Đề mục nhỏ chi tiết -->
+        <div>
+            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Đề mục / Nội dung giảng dạy chi tiết (mỗi đề mục một dòng)</label>
+            <textarea name="subtopics_{{ chapter.chapter_id }}" rows="3" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all whitespace-pre-line" placeholder="Ví dụ:&#10;- Khái niệm cơ bản&#10;- Định dạng biến số">{{ chapter.subtopics or '' }}</textarea>
+        </div>
+    </div>
+</li>
+{% endmacro %}
+
+<div class="max-w-4xl mx-auto py-8 px-4">
+    <div class="mb-6">
+        <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Soát xét Cấu trúc Khóa học</h1>
+        <p class="mt-2 text-sm text-gray-500">Kéo thả để sắp xếp lại chương học chéo giữa các phần, thêm phần mới hoặc chương mới để cá nhân hóa giáo án của bạn.</p>
+    </div>
+
+    <!-- Form chính để LƯU và SẮP XẾP -->
+    <form method="POST" action="{{ url_for('review_structure', course_id=course.course_id) }}" id="structure-form">
+        
+        <!-- Khung chứa cấu trúc các phần và chương -->
+        <div id="hierarchy-container" class="space-y-8">
+            
+            <!-- 1. Danh sách Chương Tự do / Standalone (Không thuộc phần nào) -->
+            <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 shadow-sm" id="standalone-container">
+                <div class="flex items-center justify-between mb-4 border-b pb-2">
+                    <h3 class="text-md font-bold text-gray-700 flex items-center gap-2">
+                        <span class="w-2.5 h-5 bg-gray-400 rounded-sm"></span>
+                        Chương tự do (Không phân phần / Cấp cao nhất)
+                    </h3>
+                    <button type="button" onclick="addChapterToContainer('standalone-chapters')" class="text-indigo-600 hover:text-indigo-800 font-bold text-sm transition-colors">+ Thêm chương tự do</button>
+                </div>
+                
+                <ul id="standalone-chapters" class="chapter-list space-y-4 min-h-[50px] p-2 rounded-xl border border-dashed border-gray-300 bg-white/40" data-part-name="">
+                    {% for part in parts_grouped if part.name == "" %}
+                        {% for sub_chap in part.chapters %}
+                            {{ render_chapter_item(sub_chap, loop.index) }}
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- 2. Danh sách các Khối Phần (Part blocks) -->
+            <div id="parts-container" class="space-y-6">
+                {% for part in parts_grouped if part.name != "" %}
+                <div class="part-block bg-indigo-50/20 p-6 rounded-2xl border border-indigo-100 shadow-sm" data-part-id="{{ loop.index }}">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-3 border-b border-indigo-100/50 pb-3">
+                        <div class="flex items-center gap-3 w-full sm:w-2/3">
+                            <!-- Nút kéo thả Phần -->
+                            <svg class="w-6 h-6 text-indigo-400 cursor-move part-handle hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                            <span class="text-xs font-bold text-indigo-800 uppercase tracking-wider">Tên phần:</span>
+                            <input type="text" class="part-title-input w-full px-3 py-2 border border-indigo-100 rounded-xl font-bold text-indigo-900 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all" value="{{ part.name }}" placeholder="Ví dụ: PHẦN I. HỆ THỐNG MÁY TÍNH">
+                        </div>
+                        <div class="flex gap-4">
+                            <button type="button" onclick="addChapterToContainer('part-chapters-{{ loop.index }}')" class="text-indigo-600 hover:text-indigo-800 font-bold text-sm transition-colors">+ Thêm chương vào phần</button>
+                            <button type="button" onclick="deletePart(this)" class="text-red-500 hover:text-red-700 font-bold text-sm transition-colors">Xóa phần</button>
+                        </div>
+                    </div>
+                    
+                    <ul id="part-chapters-{{ loop.index }}" class="chapter-list space-y-4 min-h-[50px] p-2 rounded-xl border border-dashed border-indigo-200/60 bg-white/40" data-part-name="{{ part.name }}">
+                        {% for chapter in part.chapters %}
+                            {{ render_chapter_item(chapter, loop.index) }}
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+            
+        </div>
+
+        <!-- Sticky bar chứa các nút tác vụ lưu trữ -->
+        <div class="flex justify-between items-center p-4 bg-white rounded-2xl shadow-xl border sticky bottom-4 z-50 mt-8 gap-4">
+            <button type="button" onclick="addNewPart()" class="py-3 px-5 rounded-xl border border-gray-200 text-gray-700 hover:bg-gray-50 font-bold text-sm transition-all flex items-center gap-2">
+                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                Thêm Phần mới
+            </button>
+            <button type="submit" class="py-3 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-all">
+                Lưu cấu trúc khóa học
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<!-- Datalist lưu trữ tên phần cho tính năng tự động (không dùng nữa nhưng giữ lại phòng ngừa) -->
+<datalist id="part-names-list">
+    {% for part in existing_parts %}
+        <option value="{{ part }}"></option>
+    {% endfor %}
+</datalist>
+
+<!-- Template cho Chương mới (dùng cho JS) -->
+<template id="new-chapter-template">
+    <li class="bg-white p-5 rounded-xl shadow-sm border border-blue-200 hover:shadow-md transition-shadow duration-200" data-id="">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+                <svg class="w-6 h-6 text-gray-400 cursor-move handle hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <h3 class="text-base font-bold text-gray-800">
+                    Chương <span class="chapter-number"></span>
+                </h3>
+            </div>
+            <button type="button" class="text-red-500 hover:text-red-700 font-semibold text-sm transition-colors">Xóa chương</button>
+        </div>
+        <input type="hidden" name="chapter_id" value="">
+        <input type="hidden" name="part_name_0" class="chapter-part-name-input" value="">
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Tiêu đề chương</label>
+                <input type="text" name="title_0" value="" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all">
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative">
+                <div class="absolute -top-7 right-0">
+                    <button type="button" onclick="generateAIForChapter(this)" class="inline-flex items-center gap-1 text-xs font-bold bg-gradient-to-r from-purple-500 to-indigo-500 text-white px-2 py-1 rounded shadow-sm hover:from-purple-600 hover:to-indigo-600 transition-all focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed">
+                        ✨ Tạo tự động bằng AI
+                    </button>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Mục tiêu học tập</label>
+                    <textarea name="objectives_0" rows="2" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all whitespace-pre-line"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Từ khóa (phân cách bằng dấu phẩy)</label>
+                    <input type="text" name="keywords_0" value="" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all">
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Đề mục / Nội dung giảng dạy chi tiết (mỗi đề mục một dòng)</label>
+                <textarea name="subtopics_0" rows="3" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all whitespace-pre-line" placeholder="Ví dụ:&#10;- Khái niệm cơ bản&#10;- Định dạng biến số"></textarea>
+            </div>
+        </div>
+    </li>
+</template>
+
+<!-- Template cho Phần mới (dùng cho JS) -->
+<template id="new-part-template">
+    <div class="part-block bg-indigo-50/20 p-6 rounded-2xl border border-indigo-100 shadow-sm" data-part-id="">
+        <div class="flex items-center justify-between mb-4 flex-wrap gap-3 border-b border-indigo-100/50 pb-3">
+            <div class="flex items-center gap-3 w-full sm:w-2/3">
+                <!-- Nút kéo thả Phần -->
+                <svg class="w-6 h-6 text-indigo-400 cursor-move part-handle hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <span class="text-xs font-bold text-indigo-800 uppercase tracking-wider">Tên phần:</span>
+                <input type="text" class="part-title-input w-full px-3 py-2 border border-indigo-100 rounded-xl font-bold text-indigo-900 bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none transition-all" value="" placeholder="Ví dụ: PHẦN II. NÂNG CAO">
+            </div>
+            <div class="flex gap-4">
+                <button type="button" class="add-chap-btn text-indigo-600 hover:text-indigo-800 font-bold text-sm transition-colors">+ Thêm chương vào phần</button>
+                <button type="button" onclick="deletePart(this)" class="text-red-500 hover:text-red-700 font-bold text-sm transition-colors">Xóa phần</button>
+            </div>
+        </div>
+        
+        <ul class="chapter-list space-y-4 min-h-[50px] p-2 rounded-xl border border-dashed border-indigo-200 bg-white/40" data-part-name="">
+        </ul>
+    </div>
+</template>
+
+<script>
+    const courseId = {{ course.course_id }};
+    const newChapterTemplate = document.getElementById('new-chapter-template');
+    const newPartTemplate = document.getElementById('new-part-template');
+    const partsContainer = document.getElementById('parts-container');
+    const structureForm = document.getElementById('structure-form');
+
+    // Khởi tạo SortableJS cho một chapter list cụ thể
+    function initSortable(el) {
+        new Sortable(el, {
+            group: 'chapters-group', // Group chung cho phép kéo thả chéo các phần
+            animation: 150,
+            handle: '.handle',
+            onEnd: function (evt) {
+                updateChapterNumbers();
+            }
+        });
+    }
+
+    // Khởi tạo kéo thả cho toàn bộ các danh sách chương học hiện tại
+    document.querySelectorAll('.chapter-list').forEach(listEl => {
+        initSortable(listEl);
+    });
+
+    // Khởi tạo kéo thả cho danh sách các Phần học
+    new Sortable(partsContainer, {
+        animation: 150,
+        handle: '.part-handle', // Chỉ cho phép kéo thả khi nhấn vào handle của Phần
+        onEnd: function (evt) {
+            updateChapterNumbers();
+        }
+    });
+
+    // Cập nhật lại số thứ tự chương (đếm tuần tự trong từng phần học/mục tự do)
+    function updateChapterNumbers() {
+        document.querySelectorAll('.chapter-list').forEach(listEl => {
+            const numbers = listEl.querySelectorAll('.chapter-number');
+            numbers.forEach((numSpan, index) => {
+                numSpan.textContent = index + 1;
+            });
+        });
+    }
+
+    // Thêm một Phần học mới (Client-side)
+    let partCounter = 1000;
+    function addNewPart() {
+        partCounter++;
+        const clone = newPartTemplate.content.cloneNode(true);
+        const block = clone.querySelector('.part-block');
+        block.dataset.partId = partCounter;
+        
+        const list = block.querySelector('.chapter-list');
+        list.id = `part-chapters-${partCounter}`;
+        
+        const addBtn = block.querySelector('.add-chap-btn');
+        addBtn.setAttribute('onclick', `addChapterToContainer('part-chapters-${partCounter}')`);
+        
+        partsContainer.appendChild(block);
+        initSortable(list);
+        
+        // Focus vào input tên phần mới tạo
+        block.querySelector('.part-title-input').focus();
+    }
+
+    // Xóa một Phần học
+    function deletePart(button) {
+        const block = button.closest('.part-block');
+        const list = block.querySelector('.chapter-list');
+        const chapsCount = list.querySelectorAll('li').length;
+        
+        if (chapsCount > 0) {
+            if (!confirm(`Phần này đang chứa ${chapsCount} chương. Nếu xóa Phần, các chương này sẽ được chuyển lên mục "Chương tự do". Bạn có đồng ý không?`)) {
+                return;
+            }
+            // Di chuyển tất cả chương lên mục tự do
+            const standaloneList = document.getElementById('standalone-chapters');
+            list.querySelectorAll('li').forEach(li => {
+                standaloneList.appendChild(li);
+            });
+        }
+        block.remove();
+        updateChapterNumbers();
+    }
+
+    // Thêm một chương mới vào danh sách (AJAX)
+    async function addChapterToContainer(containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        try {
+            const response = await fetch(`/add_chapter_api/${courseId}`, { method: 'POST' });
+            if (!response.ok) throw new Error('Lỗi máy chủ khi thêm chương.');
+            
+            const data = await response.json();
+            if (data.success) {
+                const newChapter = data.chapter;
+                
+                // Clone template
+                const templateContent = newChapterTemplate.content.cloneNode(true);
+                const newLi = templateContent.querySelector('li');
+                
+                // Cập nhật ID
+                newLi.dataset.id = newChapter.chapter_id;
+                
+                // Cập nhật các input
+                newLi.querySelector('input[name="chapter_id"]').value = newChapter.chapter_id;
+                
+                const partInput = newLi.querySelector('.chapter-part-name-input');
+                partInput.name = `part_name_${newChapter.chapter_id}`;
+                partInput.value = '';
+
+                const titleInput = newLi.querySelector('input[name="title_0"]');
+                titleInput.name = `title_${newChapter.chapter_id}`;
+                titleInput.value = newChapter.title;
+                
+                const objectivesTextarea = newLi.querySelector('textarea[name="objectives_0"]');
+                objectivesTextarea.name = `objectives_${newChapter.chapter_id}`;
+                objectivesTextarea.value = '';
+
+                const keywordsInput = newLi.querySelector('input[name="keywords_0"]');
+                keywordsInput.name = `keywords_${newChapter.chapter_id}`;
+                keywordsInput.value = '';
+
+                const subtopicsTextarea = newLi.querySelector('textarea[name="subtopics_0"]');
+                subtopicsTextarea.name = `subtopics_${newChapter.chapter_id}`;
+                subtopicsTextarea.value = '';
+                
+                // Cập nhật nút Xóa
+                const deleteBtn = newLi.querySelector('button');
+                deleteBtn.setAttribute('onclick', `deleteChapter(this, ${newChapter.chapter_id})`);
+
+                // Thêm vào danh sách và cuộn đến
+                container.appendChild(newLi);
+                updateChapterNumbers();
+                newLi.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                newLi.querySelector('input[name^="title_"]').focus();
+            } else {
+                alert('Lỗi khi thêm chương: ' + data.error);
+            }
+        } catch (e) {
+            alert('Lỗi kết nối: ' + e.message);
+        }
+    }
+
+    // Xóa chương (AJAX)
+    async function deleteChapter(buttonElement, chapterId) {
+        if (!confirm('Bạn có chắc chắn muốn xóa chương này?\nTẤT CẢ câu hỏi và dữ liệu sinh viên liên quan đến chương này sẽ bị XÓA VĨNH VIỄN.')) {
+            return;
+        }
+        
+        try {
+            const response = await fetch(`/delete_chapter_api/${chapterId}`, { method: 'POST' });
+            if (!response.ok) throw new Error('Lỗi máy chủ khi xóa chương.');
+
+            const data = await response.json();
+            if (data.success) {
+                // Xóa khỏi giao diện
+                const li = buttonElement.closest('li');
+                li.remove();
+                updateChapterNumbers();
+            } else {
+                alert('Lỗi khi xóa chương: ' + data.error);
+            }
+        } catch (e) {
+            alert('Lỗi kết nối: ' + e.message);
+        }
+    }
+
+    // Trước khi submit form, đồng bộ giá trị part_name cho mỗi chương dựa trên container hiện tại của nó
+    structureForm.addEventListener('submit', function (e) {
+        // 1. Đồng bộ chương tự do (không có phần)
+        const standaloneChaps = document.querySelectorAll('#standalone-chapters li');
+        standaloneChaps.forEach(li => {
+            const partInput = li.querySelector('.chapter-part-name-input');
+            if (partInput) {
+                partInput.value = "";
+            }
+        });
+
+        // 2. Đồng bộ chương thuộc từng phần
+        const partBlocks = document.querySelectorAll('.part-block');
+        partBlocks.forEach(block => {
+            const partTitleInput = block.querySelector('.part-title-input');
+            const partTitle = partTitleInput ? partTitleInput.value.trim() : "";
+            
+            const listChaps = block.querySelectorAll('.chapter-list li');
+            listChaps.forEach(li => {
+                const partInput = li.querySelector('.chapter-part-name-input');
+                if (partInput) {
+                    partInput.value = partTitle;
+                }
+            });
+        });
+    });
+
+    // Cập nhật số thứ tự chương ngay khi tải trang
+    updateChapterNumbers();
+
+    // AI sinh metadata (Mục tiêu + Từ khóa)
+    async function generateAIForChapter(buttonElement) {
+        const li = buttonElement.closest('li');
+        if (!li) return;
+        
+        const titleInput = li.querySelector('input[name^="title_"]');
+        const subtopicsInput = li.querySelector('textarea[name^="subtopics_"]');
+        const objectivesInput = li.querySelector('textarea[name^="objectives_"]');
+        const keywordsInput = li.querySelector('input[name^="keywords_"]');
+        
+        const title = titleInput ? titleInput.value.trim() : "";
+        const subtopics = subtopicsInput ? subtopicsInput.value.trim() : "";
+        
+        if (!title) {
+            alert("Vui lòng nhập Tiêu đề chương trước khi sử dụng AI.");
+            if (titleInput) titleInput.focus();
+            return;
+        }
+
+        // Cập nhật giao diện lúc loading
+        const originalText = buttonElement.innerHTML;
+        buttonElement.innerHTML = `<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>Đang tạo...`;
+        buttonElement.disabled = true;
+
+        try {
+            const response = await fetch('/api/generate_chapter_metadata', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title: title, subtopics: subtopics })
+            });
+
+            const data = await response.json();
+            
+            if (data.success) {
+                if (objectivesInput) {
+                    objectivesInput.value = data.objectives;
+                    // Kích hoạt animation highlight nhẹ
+                    objectivesInput.classList.add('ring-2', 'ring-purple-400', 'bg-purple-50');
+                    setTimeout(() => objectivesInput.classList.remove('ring-2', 'ring-purple-400', 'bg-purple-50'), 1500);
+                }
+                if (keywordsInput) {
+                    keywordsInput.value = data.keywords;
+                    // Kích hoạt animation highlight nhẹ
+                    keywordsInput.classList.add('ring-2', 'ring-purple-400', 'bg-purple-50');
+                    setTimeout(() => keywordsInput.classList.remove('ring-2', 'ring-purple-400', 'bg-purple-50'), 1500);
+                }
+            } else {
+                alert("Lỗi AI: " + data.error);
+            }
+        } catch (e) {
+            alert("Lỗi kết nối máy chủ: " + e.message);
+        } finally {
+            // Phục hồi nút
+            buttonElement.innerHTML = originalText;
+            buttonElement.disabled = false;
+        }
+    }
+</script>
+{% endblock %}
